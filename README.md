@@ -1,6 +1,6 @@
 # Nhập môn An toàn và Bảo mật Thông tin — Tổng hợp Bài tập Tính toán & Lời giải Chi tiết
 
-> **Luyện trắc nghiệm tương tác (Đúng/Sai & A/B/C/D):** Mở trực tiếp file [**`index.html`**](./index.html) trên trình duyệt để luyện tập toàn bộ **186 câu hỏi** (73 câu lý thuyết + 113 câu tính toán, bao phủ 1–1 đầy đủ 6 tài liệu gốc gồm 108 bài toán đầy đủ, 4 câu hỏi trung gian Hill và 1 câu hỏi riêng khóa công khai RSA) kèm chấm điểm tức thì, chế độ Đúng/Sai nhanh, thi thử tính giờ và lời giải chi tiết.
+> **Luyện trắc nghiệm tương tác (Đúng/Sai & A/B/C/D):** Truy cập trực tiếp [**phiên bản Web (GitHub Pages)**](https://anhxuan2712.github.io/ATBMTT/) hoặc mở file [**`index.html`**](./index.html) trên trình duyệt để luyện tập toàn bộ **186 câu hỏi** (73 câu lý thuyết + 113 câu tính toán, bao phủ 1–1 đầy đủ 6 tài liệu gốc gồm 108 bài toán đầy đủ, 4 câu hỏi trung gian Hill và 1 câu hỏi riêng khóa công khai RSA) kèm chấm điểm tức thì, chế độ Đúng/Sai nhanh, thi thử tính giờ và lời giải chi tiết.
 
 ---
 

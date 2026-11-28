@@ -50,6 +50,7 @@
   }
 
   * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -58,6 +59,7 @@
     line-height: 1.55;
     transition: background 0.2s, color 0.2s;
   }
+  .btn, .opt-btn, .tf-btn, .chip, .mode-tab, .nav-dot, .bookmark-btn { touch-action: manipulation; }
 
   header {
     position: sticky;
@@ -124,15 +126,19 @@
     max-width: 1320px; margin: 0 auto; padding: 18px 20px 60px;
     display: grid; grid-template-columns: 1fr 290px; gap: 20px; align-items: start;
   }
+  main, aside { min-width: 0; }
+  #questionsContainer { scroll-margin-top: 14px; }
 
   .card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); box-shadow: var(--shadow);
+    min-width: 0; max-width: 100%;
   }
   .controls-bar { padding: 14px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
   .controls-locked { opacity: 0.5; pointer-events: none; user-select: none; }
   .stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .stat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .action-btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
   .pill {
     padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
     border: 1px solid var(--border); background: var(--surface-2);
@@ -182,7 +188,7 @@
     border: 1px solid var(--border); font-size: 12.5px; display: flex; justify-content: space-between; gap: 8px;
   }
 
-  .q-card { padding: 18px 20px; margin-bottom: 14px; transition: border-color 0.2s; }
+  .q-card { padding: 18px 20px; margin-bottom: 14px; transition: border-color 0.2s; scroll-margin-top: 84px; }
   .q-card.answered-correct { border-left: 4px solid var(--success); }
   .q-card.answered-wrong { border-left: 4px solid var(--danger); }
 
@@ -221,6 +227,7 @@
     border-radius: 10px; font-size: 14.5px; cursor: pointer;
     display: flex; align-items: flex-start; gap: 11px; transition: all 0.15s; line-height: 1.45;
   }
+  .opt-btn > span:last-child { min-width: 0; flex: 1; overflow-wrap: anywhere; }
   .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
   .opt-btn:disabled { cursor: default; }
   .opt-letter {
@@ -252,7 +259,9 @@
   .exp-box {
     margin-top: 13px; padding: 13px 15px; border-radius: 10px;
     background: var(--surface-2); border: 1px solid var(--border); font-size: 13.5px; display: none;
+    overflow-wrap: break-word; word-break: break-word;
   }
+  .exp-box code { overflow-wrap: anywhere; }
   .exp-box.show { display: block; }
   .exp-title { font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
   .exp-title.ok { color: var(--success); }
@@ -268,8 +277,8 @@
   .focus-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
 
   .sidebar { position: sticky; top: 84px; padding: 14px; }
-  .sidebar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .sidebar-head h3 { margin: 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; width: 100%; }
+  .sidebar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .sidebar-head h3 { margin: 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; flex: 1; min-width: 0; }
   .sidebar-toggle-badge { display: none; }
   .sidebar-content { display: block; }
   .nav-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; max-height: 430px; overflow-y: auto; padding-right: 3px; }
@@ -320,7 +329,7 @@
      ======================================================== */
   @media (max-width: 980px) {
     .container {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       padding: 12px 12px 50px;
       gap: 14px;
     }
@@ -333,19 +342,24 @@
       cursor: pointer;
       margin-bottom: 0;
       user-select: none;
+      gap: 10px;
     }
     .sidebar-head h3 {
       font-size: 14px;
+      justify-content: flex-start;
+      gap: 8px;
     }
     .sidebar-toggle-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
       font-size: 12px;
       font-weight: 600;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid rgba(37, 99, 235, 0.25);
     }
@@ -366,12 +380,28 @@
     }
     .nav-grid {
       grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
+      gap: 5px;
       max-height: 280px;
     }
   }
 
   @media (max-width: 768px) {
+    header {
+      position: static; /* Giải phóng toàn bộ chiều cao màn hình điện thoại khi đọc câu hỏi */
+    }
+    .q-card {
+      scroll-margin-top: 12px;
+    }
+    .exam-bar.exam-running {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+    .desktop-tip {
+      display: none;
+    }
     .header-inner {
       padding: 8px 12px;
       gap: 8px;
@@ -405,8 +435,8 @@
     }
     .mode-tab {
       flex: 1 0 auto;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 7px 10px;
+      font-size: 12.5px;
       text-align: center;
     }
     .header-actions {
@@ -416,8 +446,8 @@
     .header-actions .btn {
       flex: 1;
       justify-content: center;
-      font-size: 12px;
-      padding: 6px 8px;
+      font-size: 12.5px;
+      padding: 7px 8px;
     }
   }
 
@@ -439,44 +469,52 @@
     .stat-pills {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
+      gap: 6px;
       width: 100%;
     }
     .stat-pills .pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       font-size: 11.5px;
-      padding: 4px 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
+      padding: 5px 6px;
+      white-space: normal;
+      border-radius: 10px;
     }
     .action-btn-group {
-      display: grid !important;
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 6px !important;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
       width: 100%;
     }
     .action-btn-group .btn {
       width: 100%;
       justify-content: center;
       font-size: 12px;
-      padding: 6px 4px;
+      padding: 7px 6px;
       white-space: nowrap;
+    }
+    #filterSection {
+      min-width: 0;
+      max-width: 100%;
     }
     .filter-chips {
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
+      max-width: 100%;
     }
     .filter-chips::-webkit-scrollbar {
       display: none;
     }
     .filter-chips .chip {
       flex-shrink: 0;
-      font-size: 11.5px;
-      padding: 4px 10px;
+      font-size: 12px;
+      padding: 5px 11px;
     }
     .tools-row {
       flex-direction: column;
@@ -486,11 +524,11 @@
     .search-input, .select-input {
       width: 100%;
       min-width: 0;
-      font-size: 14px;
+      font-size: 16px; /* Tránh tự động phóng to trên Safari iOS */
       padding: 8px 10px;
     }
     .q-card {
-      padding: 12px 10px;
+      padding: 13px 11px;
       border-radius: 12px;
       margin-bottom: 10px;
     }
@@ -505,32 +543,33 @@
       padding: 2px 6px;
     }
     .bookmark-btn {
-      font-size: 11px;
-      padding: 3px 7px;
+      font-size: 11.5px;
+      padding: 4px 8px;
     }
     .q-text {
       font-size: 14.5px;
-      line-height: 1.45;
+      line-height: 1.48;
       margin-bottom: 11px;
       word-break: break-word;
       overflow-wrap: break-word;
     }
     .options {
-      gap: 7px;
+      gap: 8px;
     }
     .opt-btn {
-      padding: 9px 10px;
-      font-size: 13.5px;
-      gap: 8px;
-      border-radius: 8px;
+      padding: 10px 10px;
+      min-height: 44px;
+      font-size: 14px;
+      gap: 9px;
+      border-radius: 9px;
       word-break: break-word;
       overflow-wrap: break-word;
     }
     .opt-letter {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       font-size: 12px;
-      border-radius: 5px;
+      border-radius: 6px;
     }
     .mat {
       font-size: 11.5px;
@@ -540,15 +579,16 @@
       max-width: 100%;
     }
     .tf-proposal {
-      padding: 10px 10px;
-      font-size: 13px;
+      padding: 10px 11px;
+      font-size: 13.5px;
     }
     .tf-actions {
       gap: 8px;
     }
     .tf-btn {
-      padding: 10px 8px;
-      font-size: 13.5px;
+      padding: 11px 8px;
+      min-height: 46px;
+      font-size: 14px;
     }
     .focus-nav {
       gap: 6px;
@@ -557,27 +597,28 @@
     .focus-nav .btn {
       flex: 1;
       justify-content: center;
+      min-height: 42px;
       padding: 8px 6px;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     .focus-nav span {
       white-space: nowrap;
       font-size: 12px !important;
     }
     .exp-box {
-      padding: 10px 10px;
+      padding: 11px 11px;
       font-size: 13px;
       margin-top: 10px;
     }
     .warn-note {
-      padding: 6px 8px;
+      padding: 7px 9px;
       font-size: 12px;
     }
     .pf-mini {
-      font-size: 11px;
+      font-size: 11.5px;
     }
     .pf-mini td {
-      padding: 2px 4px;
+      padding: 3px 5px;
     }
     .exam-bar {
       padding: 10px 10px;
@@ -594,6 +635,7 @@
     }
     #examSetupControls .select-input, #examSetupControls .btn {
       width: 100%;
+      justify-content: center;
     }
     #examRunningControls {
       flex-direction: column;
@@ -608,16 +650,26 @@
     }
     #examRunningControls .timer {
       font-size: 16px;
-      padding: 4px 8px;
+      padding: 5px 10px;
     }
     #examRunningControls .btn {
       flex: 1;
-      font-size: 12px;
-      padding: 6px 6px;
+      font-size: 12.5px;
+      padding: 7px 6px;
+      justify-content: center;
+    }
+    .exam-result {
+      padding: 14px 12px;
+    }
+    .exam-result-actions {
+      width: 100%;
+    }
+    .exam-result-actions .btn {
+      flex: 1 1 auto;
       justify-content: center;
     }
     .score-big {
-      font-size: 26px;
+      font-size: 28px;
     }
     .cat-breakdown {
       grid-template-columns: 1fr;
@@ -626,39 +678,45 @@
       padding: 8px;
     }
     .modal {
-      padding: 12px 12px;
+      padding: 14px 12px;
       max-height: 92vh;
       border-radius: 12px;
     }
     .modal-head {
-      margin-bottom: 8px;
-      padding-bottom: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      gap: 8px;
     }
     .modal h2 {
       font-size: 14.5px;
     }
     .ref-table {
-      font-size: 10.5px;
+      font-size: 11px;
     }
     .ref-table th, .ref-table td {
-      padding: 2px 2px;
+      padding: 3px 3px;
     }
     .calc-helper {
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 8px;
     }
-    .calc-helper div:last-child {
-      grid-column: span 2;
+    .calc-helper .btn {
+      min-height: 40px;
     }
     .calc-out {
-      font-size: 11.5px;
-      padding: 6px 8px;
-      word-break: break-all;
+      font-size: 12px;
+      padding: 8px 9px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
     .nav-grid {
-      grid-template-columns: repeat(6, 1fr);
-      gap: 3px;
-      max-height: 240px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      max-height: 270px;
+    }
+    .nav-dot {
+      font-size: 11.5px;
+      border-radius: 6px;
     }
   }
 </style>
@@ -776,7 +834,7 @@
         <span><i class="lg-box" style="background:var(--primary)"></i>Đã chọn (thi)</span>
         <span><i class="lg-box" style="background:#f59e0b; border-radius:50%"></i>Đánh dấu</span>
       </div>
-      <p style="font-size:11.5px; color:var(--muted); margin:10px 0 0;">
+      <p class="desktop-tip" style="font-size:11.5px; color:var(--muted); margin:10px 0 0;">
         Mẹo phím tắt: <code>1–4</code> chọn đáp án (hoặc <code>D/S</code> ở Đúng/Sai) · <code>← / →</code> chuyển câu · <code>B</code> đánh dấu.
       </p>
     </div>
@@ -1264,22 +1322,34 @@ document.getElementById("questionsContainer").addEventListener("click", (e) => {
     return;
   }
 
-  if (e.target.id === "btnPrev") {
-    if (state.focusIdx > 0) { state.focusIdx--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  } else if (e.target.id === "btnNext") {
+  if (e.target.closest("#btnPrev")) {
+    if (state.focusIdx > 0) { state.focusIdx--; render(); scrollToQuestionTop(); }
+  } else if (e.target.closest("#btnNext")) {
     const visibleIds = getVisibleIds();
-    if (state.focusIdx < visibleIds.length - 1) { state.focusIdx++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (state.focusIdx < visibleIds.length - 1) { state.focusIdx++; render(); scrollToQuestionTop(); }
   }
 });
+
+function scrollToQuestionTop() {
+  if (window.innerWidth <= 768) {
+    const qc = document.getElementById("questionsContainer");
+    if (qc) { qc.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 document.getElementById("navGrid").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-jump]");
   if (!btn) return;
   const idx = Number(btn.dataset.jump);
+  if (window.innerWidth <= 980 && sidebarNav && sidebarNav.classList.contains("open")) {
+    sidebarNav.classList.remove("open");
+    if (sidebarToggleText) sidebarToggleText.textContent = "Mở bảng câu";
+  }
   if (state.viewMode === "focus") {
     state.focusIdx = idx;
     render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToQuestionTop();
   } else {
     const ids = getVisibleIds();
     const el = document.getElementById("card-" + ids[idx]);
@@ -1409,6 +1479,7 @@ function startExam() {
 
   document.getElementById("examSetupControls").style.display = "none";
   document.getElementById("examRunningControls").style.display = "flex";
+  document.getElementById("examBar").classList.add("exam-running");
   document.getElementById("examResult").classList.remove("show");
   const timerEl = document.getElementById("examTimer");
   timerEl.textContent = formatTime(state.examSecondsLeft);
@@ -1455,7 +1526,7 @@ function submitExam(auto = false) {
         <div class="score-big">${score10} / 10</div>
         <div style="font-size:14px; margin-top:4px;">Đúng <b>${correct}/${total}</b> câu (${pct}%)</div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div class="exam-result-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" id="btnExamReviewWrong">Xem câu sai / bỏ trống (${total - correct})</button>
         <button class="btn" id="btnExamReviewAll">Xem tất cả</button>
         <button class="btn btn-primary" id="btnExamNew">↻ Thi đề mới</button>
@@ -1471,6 +1542,7 @@ function submitExam(auto = false) {
     </div>
   `;
   resEl.classList.add("show");
+  document.getElementById("examBar").classList.remove("exam-running");
   document.getElementById("examSetupControls").style.display = "flex";
   document.getElementById("examRunningControls").style.display = "none";
 
@@ -1501,6 +1573,7 @@ function stopExam(resetAll = false) {
     state.examAns = {};
     document.getElementById("examResult").classList.remove("show");
   }
+  document.getElementById("examBar").classList.remove("exam-running");
   document.getElementById("examSetupControls").style.display = "flex";
   document.getElementById("examRunningControls").style.display = "none";
   render();
@@ -1573,6 +1646,10 @@ document.getElementById("btnCalcMod").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && cheatModal.classList.contains("show")) {
+    cheatModal.classList.remove("show");
+    return;
+  }
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || cheatModal.classList.contains("show")) return;
   if (state.viewMode !== "focus") return;
   const visible = getVisibleIds();
