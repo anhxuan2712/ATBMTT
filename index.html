@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn thi Trắc nghiệm — Nhập môn An toàn và Bảo mật Thông tin</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.14);
+    --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.12);
+    --success-border: rgba(34, 197, 94, 0.45);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --danger-border: rgba(239, 68, 68, 0.45);
+    --warn: #fbbf24;
+    --warn-bg: rgba(245, 158, 11, 0.12);
+    --warn-border: rgba(245, 158, 11, 0.45);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff; display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+  }
+  .brand h1 { font-size: 16px; margin: 0; font-weight: 700; }
+  .brand p { font-size: 12px; margin: 0; color: var(--muted); }
+
+  .mode-tabs {
+    display: flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-tab {
+    border: none; background: transparent; color: var(--muted);
+    padding: 7px 13px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .mode-tab.active {
+    background: var(--primary); color: #fff;
+    box-shadow: 0 1px 4px rgba(37, 99, 235, 0.35);
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn-danger { color: var(--danger); border-color: var(--danger-border); }
+  .btn-danger:hover:not(:disabled) { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+  .progress-strip { height: 4px; background: var(--border); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #16a34a); transition: width 0.25s ease; }
+
+  .container {
+    max-width: 1320px; margin: 0 auto; padding: 18px 20px 60px;
+    display: grid; grid-template-columns: 1fr 290px; gap: 20px; align-items: start;
+  }
+  @media (max-width: 980px) {
+    .container { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .controls-bar { padding: 14px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .controls-locked { opacity: 0.5; pointer-events: none; user-select: none; }
+  .stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .stat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .pill.good { color: var(--success); background: var(--success-bg); border-color: var(--success-border); }
+  .pill.bad { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+  .pill.info { color: var(--primary); background: var(--primary-soft); border-color: rgba(37,99,235,0.3); }
+
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search-input, .select-input {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 11px; border-radius: 8px; font-size: 13px; outline: none;
+  }
+  .search-input { flex: 1; min-width: 180px; }
+  .search-input:focus, .select-input:focus { border-color: var(--primary); }
+
+  .exam-bar {
+    padding: 14px 16px; margin-bottom: 16px; display: none;
+    flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    border-left: 4px solid var(--primary);
+  }
+  .exam-bar.show { display: flex; }
+  .timer {
+    font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;
+    color: var(--primary); padding: 4px 12px; border-radius: 8px; background: var(--primary-soft);
+  }
+  .timer.low { color: var(--danger); background: var(--danger-bg); }
+
+  .exam-result { padding: 20px; margin-bottom: 16px; display: none; border: 2px solid var(--primary); }
+  .exam-result.show { display: block; }
+  .score-big { font-size: 36px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+  .cat-breakdown {
+    margin-top: 14px; display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;
+  }
+  .cat-item {
+    padding: 8px 10px; border-radius: 8px; background: var(--surface-2);
+    border: 1px solid var(--border); font-size: 12.5px; display: flex; justify-content: space-between; gap: 8px;
+  }
+
+  .q-card { padding: 18px 20px; margin-bottom: 14px; transition: border-color 0.2s; }
+  .q-card.answered-correct { border-left: 4px solid var(--success); }
+  .q-card.answered-wrong { border-left: 4px solid var(--danger); }
+
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .q-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .badge {
+    font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .badge.num { background: var(--primary-soft); color: var(--primary); border-color: rgba(37,99,235,0.25); }
+  .badge.calc { background: rgba(139, 92, 246, 0.12); color: #7c3aed; border-color: rgba(139, 92, 246, 0.3); }
+  [data-theme="dark"] .badge.calc { color: #c4b5fd; }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+
+  .bookmark-btn {
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    border-radius: 7px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .bookmark-btn.saved { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+
+  .q-text { font-size: 15.5px; font-weight: 600; margin-bottom: 14px; }
+
+  .mat {
+    display: inline-grid; vertical-align: middle; margin: 2px 5px; padding: 3px 8px;
+    border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 4px;
+    gap: 2px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px; font-weight: 700; text-align: center; line-height: 1.25;
+  }
+  .mat-2 { grid-template-columns: repeat(2, auto); }
+  .mat-3 { grid-template-columns: repeat(3, auto); }
+
+  .options { display: grid; gap: 9px; }
+  .opt-btn {
+    width: 100%; text-align: left; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); padding: 11px 14px;
+    border-radius: 10px; font-size: 14.5px; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 11px; transition: all 0.15s; line-height: 1.45;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    width: 26px; height: 26px; border-radius: 7px; background: var(--surface);
+    border: 1px solid var(--border); display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--text); }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .tf-proposal {
+    padding: 12px 14px; border-radius: 10px; background: var(--primary-soft);
+    border: 1px dashed var(--primary); margin-bottom: 12px; font-size: 14.5px;
+  }
+  .tf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tf-btn {
+    padding: 13px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .tf-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .tf-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .tf-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+  .exp-box {
+    margin-top: 13px; padding: 13px 15px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); font-size: 13.5px; display: none;
+  }
+  .exp-box.show { display: block; }
+  .exp-title { font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .exp-title.ok { color: var(--success); }
+  .exp-title.err { color: var(--danger); }
+  .exp-source { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .warn-note {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); font-size: 12.5px;
+  }
+  .pf-mini { border-collapse: collapse; margin: 8px 0; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+  .pf-mini td { border: 1px solid var(--border); padding: 3px 8px; text-align: center; font-weight: 700; }
+
+  .focus-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+
+  .sidebar { position: sticky; top: 84px; padding: 14px; }
+  .sidebar h3 { margin: 0 0 8px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .nav-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; max-height: 430px; overflow-y: auto; padding-right: 3px; }
+  .nav-dot {
+    aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700;
+    cursor: pointer; position: relative; display: grid; place-items: center;
+  }
+  .nav-dot.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .nav-dot.good { background: var(--success); border-color: var(--success); color: #fff; }
+  .nav-dot.bad { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .nav-dot.picked { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .nav-dot.marked::after {
+    content: ""; position: absolute; top: 2px; right: 2px;
+    width: 6px; height: 6px; border-radius: 50%; background: #f59e0b;
+  }
+  .legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .lg-box { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    z-index: 80; display: none; place-items: center; padding: 16px;
+  }
+  .modal-backdrop.show { display: grid; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    max-width: 780px; width: 100%; max-height: 88vh; overflow-y: auto;
+    padding: 20px 22px; box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .modal h2 { margin: 0; font-size: 17px; }
+  .ref-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 12.5px; font-family: ui-monospace, Menlo, monospace; }
+  .ref-table th, .ref-table td { border: 1px solid var(--border); padding: 4px 5px; text-align: center; }
+  .ref-table th { background: var(--surface-2); }
+  .calc-helper { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; align-items: end; }
+  .calc-helper label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .calc-helper input { width: 100%; }
+  .calc-out { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--primary-soft); font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 13.5px; }
+
+  .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🔐</div>
+      <div>
+        <h1>Ôn thi An toàn &amp; Bảo mật Thông tin</h1>
+        <p id="subtitleText">Ngân hàng câu hỏi trắc nghiệm &amp; bài tập tính toán đã kiểm chứng</p>
+      </div>
+    </div>
+
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-mode="practice">Trắc nghiệm A/B/C/D</button>
+      <button class="mode-tab" data-mode="tf">Đúng / Sai nhanh</button>
+      <button class="mode-tab" data-mode="exam">Thi thử tính giờ</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn" id="btnCheatSheet" title="Mở bảng quy đổi A-Z, nghịch đảo mod 26 & công cụ tính nhanh">📐 Bảng tra cứu</button>
+      <button class="btn" id="btnTheme" title="Chuyển chế độ Sáng / Tối">🌙 Tối</button>
+    </div>
+  </div>
+  <div class="progress-strip"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<div class="container">
+  <main>
+    <div class="card controls-bar" id="controlsBar">
+      <div class="stats-row">
+        <div class="stat-pills">
+          <span class="pill info" id="statTotal">Hiển thị: 0</span>
+          <span class="pill good" id="statCorrect">✓ Đúng: 0</span>
+          <span class="pill bad" id="statWrong">✕ Sai: 0</span>
+          <span class="pill" id="statAcc">Độ chính xác: 0%</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn" id="btnViewToggle" title="Chuyển giữa xem từng câu và xem toàn bộ danh sách">📃 Xem danh sách</button>
+          <button class="btn" id="btnShuffle">🔀 Trộn câu</button>
+          <button class="btn" id="btnRetryWrong">↺ Làm lại câu sai</button>
+          <button class="btn btn-danger" id="btnReset">🗑 Xóa tiến trình</button>
+        </div>
+      </div>
+
+      <div id="filterSection" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-filter="all">Tất cả</button>
+          <button class="chip" data-filter="theory">Chỉ Lý thuyết</button>
+          <button class="chip" data-filter="calc">Chỉ Tính toán</button>
+          <button class="chip" data-filter="wrong">Chỉ câu làm sai</button>
+          <button class="chip" data-filter="unanswered">Chưa làm</button>
+          <button class="chip" data-filter="bookmarked">⭐ Đánh dấu</button>
+          <button class="chip" data-filter="pdfwarn">⚠️ Câu đính chính PDF</button>
+        </div>
+
+        <div class="tools-row">
+          <select class="select-input" id="categorySelect">
+            <option value="all">-- Tất cả chuyên đề --</option>
+          </select>
+          <input type="search" class="search-input" id="searchInput" placeholder="Tìm câu hỏi (vd: MD5, AES, RSA, Hill, viet, exit…)" />
+          <label style="font-size:12.5px; color:var(--muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="chkShuffleOpts" checked /> Trộn đáp án
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card exam-bar" id="examBar">
+      <div id="examSetupControls" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <strong>Cấu hình đề thi thử:</strong>
+        <select class="select-input" id="examSize">
+          <option value="20">20 câu (15 phút)</option>
+          <option value="40" selected>40 câu (30 phút)</option>
+          <option value="60">60 câu (45 phút)</option>
+          <option value="all">Tất cả câu đang lọc (60 phút)</option>
+        </select>
+        <button class="btn btn-primary" id="btnStartExam">▶ Bắt đầu thi thử</button>
+      </div>
+      <div id="examRunningControls" style="display:none; width:100%; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong>Đang thi thử</strong> · Đã chọn: <span id="examAnsweredCount">0</span>/<span id="examTotalCount">0</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="timer" id="examTimer">30:00</div>
+          <button class="btn btn-primary" id="btnSubmitExam">✓ Nộp bài</button>
+          <button class="btn btn-danger" id="btnCancelExam">Thoát thi</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card exam-result" id="examResult"></div>
+    <div id="questionsContainer"></div>
+  </main>
+
+  <aside class="card sidebar">
+    <h3>
+      <span>Bảng câu hỏi</span>
+      <span style="font-size:12px; color:var(--muted);" id="navCount">0 câu</span>
+    </h3>
+    <div class="nav-grid" id="navGrid"></div>
+    <div class="legend">
+      <span><i class="lg-box" style="background:var(--success)"></i>Đúng</span>
+      <span><i class="lg-box" style="background:var(--danger)"></i>Sai</span>
+      <span><i class="lg-box" style="background:var(--primary)"></i>Đã chọn (thi)</span>
+      <span><i class="lg-box" style="background:#f59e0b; border-radius:50%"></i>Đánh dấu</span>
+    </div>
+    <p style="font-size:11.5px; color:var(--muted); margin:10px 0 0;">
+      Mẹo phím tắt (chế độ từng câu): <code>1–4</code> chọn đáp án (hoặc <code>D/S</code> ở chế độ Đúng/Sai) · <code>← / →</code> chuyển câu · <code>B</code> đánh dấu.
+    </p>
+  </aside>
+</div>
+
+<div class="modal-backdrop" id="cheatModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📐 Bảng tra cứu nhanh &amp; Máy tính Modulo</h2>
+      <button class="btn" id="btnCloseCheat">✕ Đóng</button>
+    </div>
+
+    <strong>1. Bảng quy đổi chữ cái tiếng Anh (A = 0 … Z = 25)</strong>
+    <table class="ref-table">
+      <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th></tr>
+      <tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+      <tr><th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th></tr>
+      <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+    </table>
+
+    <strong>2. Bảng nghịch đảo nhân modulo 26 (a<sup>−1</sup> mod 26)</strong>
+    <table class="ref-table">
+      <tr><th>a</th><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td><td>15</td><td>17</td><td>19</td><td>21</td><td>23</td><td>25</td></tr>
+      <tr><th>a<sup>−1</sup></th><td><b>1</b></td><td><b>9</b></td><td><b>21</b></td><td><b>15</b></td><td><b>3</b></td><td><b>19</b></td><td><b>7</b></td><td><b>23</b></td><td><b>11</b></td><td><b>5</b></td><td><b>17</b></td><td><b>25</b></td></tr>
+    </table>
+
+    <strong>3. Tóm tắt công thức nhanh</strong>
+    <ul style="font-size:13px; margin:6px 0 14px; padding-left:20px;">
+      <li><b>Caesar:</b> Mã hóa <code>y = (x + k) mod 26</code> | Giải mã <code>x = (y − k) mod 26</code></li>
+      <li><b>Affine:</b> Mã hóa <code>y = (ax + b) mod 26</code> | Giải mã <code>x = a<sup>−1</sup>(y − b) mod 26</code></li>
+      <li><b>Vigenère:</b> Lặp khóa; Mã hóa <code>(x<sub>i</sub> + k<sub>i</sub>) mod 26</code> | Giải mã <code>(y<sub>i</sub> − k<sub>i</sub>) mod 26</code></li>
+      <li><b>Hill 2×2:</b> <code>y = Kx mod 26</code> | Giải mã: <code>K<sup>−1</sup> = (det K)<sup>−1</sup> · [[d, −b], [−c, a]] mod 26</code></li>
+      <li><b>RSA:</b> <code>n = pq</code>, <code>φ(n) = (p−1)(q−1)</code>, <code>ed ≡ 1 (mod φ(n))</code>, Mã hóa <code>y = x<sup>e</sup> mod n</code>, Giải mã <code>x = y<sup>d</sup> mod n</code></li>
+    </ul>
+
+    <strong>4. Công cụ kiểm tra nhanh lũy thừa, GCD &amp; nghịch đảo modulo</strong>
+    <div class="calc-helper">
+      <div><label>Cơ số (a)</label><input class="search-input" type="number" id="modA" value="25" /></div>
+      <div><label>Số mũ (b)</label><input class="search-input" type="number" id="modB" value="37" /></div>
+      <div><label>Modulo (n)</label><input class="search-input" type="number" id="modN" value="221" /></div>
+      <div><button class="btn btn-primary" style="width:100%; justify-content:center;" id="btnCalcMod">Tính</button></div>
+    </div>
+    <div class="calc-out" id="modResult">25^37 mod 221 = 77 | gcd(37, 221) = 1 | 37^(-1) mod 221 = 6</div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": "Q001", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Giải mã (Decryption) là gì?", "options": ["Biến đổi thông tin không đọc được thành dạng đọc được", "Biến đổi thông tin rõ thành dạng không đọc được để bảo mật", "Quá trình tấn công hệ mật mã nhằm tìm ra khóa bí mật", "Quá trình nén dữ liệu để giảm dung lượng lưu trữ"], "correctIndex": 0, "explanationHtml": "<b>Giải mã</b> là quá trình ngược lại với mã hóa: dùng khóa và thuật toán giải mã để khôi phục bản rõ (dạng đọc được) từ bản mã (dạng không đọc được).", "source": "Answers - Quizit.online.pdf (tr.1)", "pdfWarning": null}, {"id": "Q002", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Phá mã (Cryptanalysis) là gì?", "options": ["Quá trình tấn công hệ mật mã để tìm bản rõ hoặc khóa bí mật", "Quá trình giải mã hợp pháp bằng khóa bí mật đã được chia sẻ", "Quá trình tạo khóa công khai và khóa bí mật trong RSA", "Quá trình kiểm tra tính toàn vẹn bằng hàm băm một chiều"], "correctIndex": 0, "explanationHtml": "<b>Phá mã</b> là kỹ thuật nghiên cứu, phân tích và tấn công hệ mật mã nhằm khôi phục bản rõ hoặc tìm ra khóa bí mật mà không được cung cấp khóa hợp lệ.", "source": "Answers - Quizit.online.pdf (tr.1)", "pdfWarning": null}, {"id": "Q003", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Để bảo đảm an toàn thông tin, nên thực hiện biện pháp nào sau đây?", "options": ["Kết hợp mã hóa, tường lửa và phân quyền truy cập", "Chỉ cần đặt mật khẩu dài cho tài khoản quản trị", "Chỉ sử dụng tường lửa ở tầng mạng là đủ", "Ngắt hoàn toàn mọi kết nối mạng và không sao lưu dữ liệu"], "correctIndex": 0, "explanationHtml": "An toàn thông tin cần áp dụng phòng thủ theo chiều sâu (defense-in-depth): <b>mã hóa</b> bảo vệ dữ liệu, <b>tường lửa</b> lọc lưu lượng mạng và <b>phân quyền truy cập</b> giới hạn quyền người dùng.", "source": "Answers - Quizit.online.pdf (tr.2)", "pdfWarning": null}, {"id": "Q004", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Một tổ chức cần bảo vệ dữ liệu khi truyền, ngăn kết nối mạng không phù hợp và hạn chế người dùng truy cập dữ liệu theo quyền hạn. Cách triển khai nào phù hợp nhất?", "options": ["Kết hợp mã hóa, tường lửa và phân quyền", "Chỉ dùng hàm băm MD5 cho toàn bộ dữ liệu truyền", "Chỉ dùng phần mềm diệt virus trên máy trạm", "Chỉ sử dụng mã hóa Caesar cho các gói tin nội bộ"], "correctIndex": 0, "explanationHtml": "Tương ứng 3 yêu cầu: <b>Mã hóa</b> (bảo vệ dữ liệu khi truyền), <b>Tường lửa</b> (ngăn kết nối mạng không phù hợp), và <b>Phân quyền</b> (hạn chế truy cập theo vai trò).", "source": "Answers - Quizit.online.pdf (tr.3)", "pdfWarning": null}, {"id": "Q005", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Trong mật mã khóa công khai, khóa công khai (Public Key) thường được dùng để thực hiện chức năng nào?", "options": ["Mã hóa thông tin", "Ký số xác nhận danh tính người gửi", "Lưu trữ mật khẩu người dùng dưới dạng băm", "Giải mã bản mã do người khác gửi đến"], "correctIndex": 0, "explanationHtml": "Trong sơ đồ mã hóa khóa công khai (như RSA), <b>khóa công khai</b> được công bố rộng rãi để mọi người dùng <b>mã hóa thông tin</b> gửi cho chủ sở hữu khóa (và để xác minh chữ ký số); còn <b>khóa bí mật</b> dùng để giải mã hoặc tạo chữ ký số.", "source": "Answers - Quizit.online.pdf (tr.2)", "pdfWarning": null}, {"id": "Q006", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Việc chứng minh rằng một người dùng đã gửi một email thể hiện thuộc tính an toàn thông tin nào?", "options": ["Tính không từ chối của người gửi (Non-repudiation)", "Tính bí mật (Confidentiality)", "Tính sẵn sàng (Availability)", "Tính ẩn danh (Anonymity)"], "correctIndex": 0, "explanationHtml": "<b>Tính không từ chối / chống chối bỏ (Non-repudiation)</b> đảm bảo người gửi không thể phủ nhận việc mình đã tạo hoặc gửi thông điệp/email đó (thường đạt được nhờ chữ ký số).", "source": "Answers - Quizit.online.pdf (tr.27)", "pdfWarning": null}, {"id": "Q007", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Trong các vị trí sau, đâu <b>KHÔNG</b> phải là nơi khóa mật mã có thể được lưu trữ?", "options": ["Trong digest (giá trị băm)", "Trong tệp tin được bảo vệ bằng mật khẩu (Keystore / tệp cấu hình mã hóa)", "Trong phần cứng chuyên dụng (HSM, USB Token, Smart Card)", "Trong cơ sở dữ liệu quản lý khóa được mã hóa"], "correctIndex": 0, "explanationHtml": "<b>Digest (giá trị băm)</b> là chuỗi đầu ra cố định của hàm băm một chiều (như MD5, SHA-256) dùng để kiểm tra tính toàn vẹn dữ liệu, không thể dùng để lưu trữ hay trích xuất khóa mật mã.", "source": "Answers - Quizit.online.pdf (tr.22)", "pdfWarning": null}, {"id": "Q008", "kind": "theory", "category": "theory_basics", "categoryLabel": "Lý thuyết: Tổng quan ATTT", "questionHtml": "Trong hệ mật mã, \"bản mã\" (nguyên gốc tiếng Anh: <i>cipher</i> — hệ mật mã) theo đề ôn Quizit được định nghĩa là gì?", "options": ["Một thuật toán thực hiện mã hóa hoặc giải mã", "Một văn bản gốc chưa qua xử lý", "Một giao thức truyền tải tệp tin qua Internet", "Một thiết bị phần cứng dùng để lọc gói tin mạng"], "correctIndex": 0, "explanationHtml": "Đáp án theo đề ôn là <b>\"Một thuật toán thực hiện mã hóa hoặc giải mã\"</b>. Lưu ý thuật ngữ: đây là lỗi dịch từ tiếng Anh <i>cipher</i> (hệ mật mã / thuật toán mật mã) bị dịch nhầm sang \"bản mã\" (thực chất bản mã tiếng Anh là <i>ciphertext</i>).", "source": "Answers - Quizit.online.pdf (tr.34–35)", "pdfWarning": "Lưu ý thuật ngữ PDF: từ 'cipher' (hệ mật mã) bị dịch nhầm thành 'bản mã' trong đề Quizit gốc."}, {"id": "Q009", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Giải thuật mã hóa khối DES thực hiện bao nhiêu vòng lặp?", "options": ["16 vòng lặp", "10 vòng lặp", "12 vòng lặp", "8 vòng lặp"], "correctIndex": 0, "explanationHtml": "DES (Data Encryption Standard) sử dụng cấu trúc mạng Feistel với kích thước khối 64 bit và thực hiện đúng <b>16 vòng lặp</b>.", "source": "Answers - Quizit.online.pdf (tr.18)", "pdfWarning": null}, {"id": "Q010", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Khóa đưa vào thuật toán DES có độ dài 64 bit nhưng thực chất sử dụng bao nhiêu bit cho quá trình mã hóa?", "options": ["56 bit", "64 bit", "48 bit", "32 bit"], "correctIndex": 0, "explanationHtml": "Khóa đầu vào của DES dài 64 bit, trong đó có 8 bit kiểm tra chẵn lẻ (parity bits ở các vị trí bội số của 8) bị loại bỏ ở bước hoán vị PC-1, chỉ còn <b>56 bit khóa thực sự</b>.", "source": "Answers - Quizit.online.pdf (tr.18)", "pdfWarning": null}, {"id": "Q011", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Phát biểu nào sau đây đúng về độ dài khóa và độ an toàn của DES?", "options": ["DES nhận khóa 64 bit nhưng thực tế dùng 56 bit.", "DES sử dụng khóa 128 bit nên miễn nhiễm với tấn công vét cạn.", "DES là thuật toán mã hóa bất đối xứng dùng cặp khóa công khai – bí mật.", "DES có 10 vòng lặp và mỗi vòng dùng khóa con 128 bit."], "correctIndex": 0, "explanationHtml": "Do khóa thực tế chỉ có <b>56 bit</b> (không gian khóa 2<sup>56</sup>), DES ngày nay không còn đủ an toàn trước tấn công vét cạn (brute-force) và đã được thay thế bởi TDES và AES.", "source": "Answers - Quizit.online.pdf (tr.23)", "pdfWarning": null}, {"id": "Q012", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Thuật toán AES (phiên bản chuẩn 128-bit theo tài liệu môn học) trải qua bao nhiêu vòng lặp?", "options": ["10 vòng lặp", "16 vòng lặp", "8 vòng lặp", "20 vòng lặp"], "correctIndex": 0, "explanationHtml": "AES-128 trải qua <b>10 vòng lặp</b> (AES-192 có 12 vòng, AES-256 có 14 vòng). Trong phạm vi tài liệu môn học, đáp án chuẩn là <b>10 vòng lặp</b>.", "source": "Answers - Quizit.online.pdf (tr.18)", "pdfWarning": null}, {"id": "Q013", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Trong một vòng lặp chuẩn của AES, thứ tự thực hiện các bước nào sau đây là đúng?", "options": ["Sub bytes → Shift rows → Mix columns → Add round key", "Shift rows → Sub bytes → Add round key → Mix columns", "Add round key → Sub bytes → Mix columns → Shift rows", "Mix columns → Shift rows → Sub bytes → Add round key"], "correctIndex": 0, "explanationHtml": "Mỗi vòng lặp chuẩn của AES thực hiện 4 phép biến đổi theo đúng thứ tự: <b>SubBytes → ShiftRows → MixColumns → AddRoundKey</b> (riêng vòng cuối bỏ bước MixColumns).", "source": "Answers - Quizit.online.pdf (tr.18)", "pdfWarning": null}, {"id": "Q014", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Nhận định nào phân biệt đúng số vòng lặp của DES và AES theo tài liệu?", "options": ["DES có 16 vòng, AES có 10 vòng", "DES có 10 vòng, AES có 16 vòng", "Cả DES và AES đều có 16 vòng", "DES có 12 vòng, AES có 14 vòng"], "correctIndex": 0, "explanationHtml": "<b>DES có 16 vòng lặp</b>, còn <b>AES (128-bit) có 10 vòng lặp</b>.", "source": "Answers - Quizit.online.pdf (tr.19)", "pdfWarning": null}, {"id": "Q015", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Phát biểu nào đúng về mối quan hệ giữa DES và TDES (Triple DES)?", "options": ["TDES có thể giải mã dữ liệu đã mã hóa bằng DES", "TDES hoàn toàn không tương thích với DES", "DES an toàn hơn TDES vì chạy ít vòng hơn", "TDES là thuật toán mã hóa bất đối xứng phát triển từ DES"], "correctIndex": 0, "explanationHtml": "TDES hoạt động theo chế độ EDE: <i>E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</i>. Khi chọn <b>K<sub>1</sub> = K<sub>2</sub> = K<sub>3</sub> = K</b>, hai bước đầu triệt tiêu nhau nên TDES tương thích ngược hoàn toàn với DES và <b>có thể giải mã dữ liệu đã mã hóa bằng DES</b>.", "source": "Answers - Quizit.online.pdf (tr.19)", "pdfWarning": null}, {"id": "Q016", "kind": "theory", "category": "theory_sym", "categoryLabel": "Lý thuyết: DES / TDES / AES", "questionHtml": "Một hệ thống cần gửi thông điệp bí mật và cho phép người nhận khôi phục bản rõ. Lựa chọn nào phù hợp hơn theo các khái niệm trong tài liệu?", "options": ["Dùng một thuật toán mã hóa như DES hoặc AES", "Dùng hàm băm một chiều MD5", "Dùng hàm băm SHA-1 để mã hóa hai chiều", "Chỉ cần nén tệp tin bằng ZIP không mật khẩu"], "correctIndex": 0, "explanationHtml": "Để người nhận khôi phục được bản rõ, cần dùng <b>thuật toán mã hóa có khả năng giải mã</b> (như DES hoặc AES), không thể dùng hàm băm một chiều như MD5.", "source": "Answers - Quizit.online.pdf (tr.20)", "pdfWarning": null}, {"id": "Q017", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Trong thuật ngữ \"hàm băm MD5\", \"MD\" là viết tắt của cụm từ nào?", "options": ["Message Digest", "Muscular Dystrophy", "Missing Data", "Multi Dimension"], "correctIndex": 0, "explanationHtml": "<b>MD5</b> viết tắt của <b>Message Digest Algorithm 5</b> (thuật toán rút gọn / băm thông điệp tạo ra giá trị băm 128-bit).", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 3); Quizit PDF (tr.19)", "pdfWarning": null}, {"id": "Q018", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Tại sao hàm băm MD5 không được dùng để mã hóa thông điệp trao đổi giữa 2 người dùng trên mạng?", "options": ["MD5 không thể giải mã", "MD5 không đủ an toàn", "MD5 có chi phí triển khai quá đắt", "MD5 quá phức tạp, chiếm nhiều thời gian tính toán"], "correctIndex": 0, "explanationHtml": "MD5 là <b>hàm băm một chiều (one-way hash function)</b>, không có quá trình giải mã ngược để khôi phục thông điệp gốc cho người nhận.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 5); Quizit PDF (tr.20)", "pdfWarning": null}, {"id": "Q019", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "MD5 là dạng mã hóa (băm) có thể được sử dụng trong trường hợp nào? (Câu 4 — tài liệu bổ sung)", "options": ["Mã hóa / lưu trữ mật khẩu email", "Mã hóa tin nhắn Facebook", "Mã hóa thư điện tử"], "correctIndex": 0, "explanationHtml": "Mật khẩu không cần giải mã ngược (khi đăng nhập hệ thống chỉ cần băm mật khẩu người dùng nhập vào rồi so sánh với chuỗi băm đã lưu), nên MD5 có thể dùng cho <b>mã hóa/lưu trữ mật khẩu email</b> (trong khi tin nhắn và thư điện tử cần giải mã để đọc).", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 4); Quizit PDF (tr.19)", "pdfWarning": null}, {"id": "Q020", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "MD5 là dạng mã hóa (băm) có thể được sử dụng trong trường hợp nào? (Câu 6 — tài liệu bổ sung)", "options": ["Mã hóa mật khẩu Facebook", "Mã hóa tin nhắn Facebook", "Mã hóa thư điện tử"], "correctIndex": 0, "explanationHtml": "Tương tự lưu trữ mật khẩu email, hàm băm một chiều MD5 chỉ phù hợp cho việc <b>băm/lưu trữ mật khẩu Facebook</b> để đối chiếu lúc đăng nhập, không dùng cho nội dung tin nhắn hay email cần giải mã.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 6)", "pdfWarning": null}, {"id": "Q021", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "MD5 <b>KHÔNG</b> được sử dụng trong trường hợp nào sau đây? (Câu 7–8 — tài liệu bổ sung)", "options": ["Mã hóa tin nhắn Facebook", "Mã hóa mật khẩu email", "Mã hóa mật khẩu Facebook"], "correctIndex": 0, "explanationHtml": "<b>Tin nhắn Facebook</b> cần được người nhận giải mã để đọc lại nội dung, còn MD5 là hàm băm một chiều không thể giải mã nên KHÔNG thể dùng cho tin nhắn.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 7, 8); Quizit PDF (tr.20)", "pdfWarning": null}, {"id": "Q022", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "MD5 <b>KHÔNG</b> được sử dụng trong trường hợp nào sau đây? (Câu 9 — tài liệu bổ sung)", "options": ["Mã hóa thư điện tử", "Mã hóa mật khẩu email", "Mã hóa mật khẩu Facebook"], "correctIndex": 0, "explanationHtml": "<b>Thư điện tử (email)</b> cần phải khôi phục lại nội dung cho người nhận đọc, nên không thể dùng hàm băm một chiều MD5.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 9); Quizit PDF (tr.20)", "pdfWarning": null}, {"id": "Q023", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Chọn câu đúng về mối quan hệ giữa chữ ký số và chữ ký điện tử:", "options": ["Chữ ký số là trường hợp riêng của chữ ký điện tử, được hình thành từ các thuật toán mã công khai", "Chữ ký số với chữ ký điện tử là một", "Chữ ký số chỉ là dãy số đặc biệt (không hình thành từ thuật toán mã công khai)"], "correctIndex": 0, "explanationHtml": "Chữ ký điện tử là khái niệm rộng hơn (bao gồm cả hình ảnh chữ ký scan, OTP, sinh trắc học...), còn <b>chữ ký số là trường hợp riêng của chữ ký điện tử</b> được tạo ra nhờ công nghệ mã hóa khóa công khai (PKI/RSA/ECDSA).", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 1); Quizit PDF (tr.21)", "pdfWarning": null}, {"id": "Q024", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Trong sơ đồ ký số, thành phần nào đặc trưng để xác nhận cho một người?", "options": ["Khóa bí mật", "Khóa công khai", "Bản mã", "Bức thư"], "correctIndex": 0, "explanationHtml": "<b>Khóa bí mật (Private Key)</b> chỉ duy nhất chủ sở hữu nắm giữ và dùng để tạo chữ ký số, do đó đây là thành phần đặc trưng xác nhận danh tính người ký.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 2); Quizit PDF (tr.21)", "pdfWarning": null}, {"id": "Q025", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Một hệ thống cần chứng minh rằng thông điệp do đúng người gửi tạo ra, không bị thay đổi và người gửi không thể phủ nhận việc gửi. Công nghệ nào phù hợp nhất?", "options": ["Chữ ký số", "Mã hóa đối xứng DES", "Tường lửa lọc gói tin", "Mã hóa dịch chuyển Caesar"], "correctIndex": 0, "explanationHtml": "<b>Chữ ký số</b> cung cấp đồng thời 3 đảm bảo: <b>xác thực nguồn gốc</b> (Authentication), <b>toàn vẹn dữ liệu</b> (Integrity) và <b>chống chối bỏ</b> (Non-repudiation).", "source": "Answers - Quizit.online.pdf (tr.21)", "pdfWarning": null}, {"id": "Q026", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Chữ ký điện tử / chữ ký số có thể cung cấp các lợi ích sau đây, <b>NGOẠI TRỪ</b> lợi ích nào?", "options": ["Xác minh người nhận thông điệp", "Xác minh danh tính người gửi thông điệp", "Đảm bảo tính toàn vẹn của nội dung thông điệp", "Đảm bảo tính không thể chối bỏ của người gửi"], "correctIndex": 0, "explanationHtml": "Chữ ký số do <b>người gửi</b> tạo bằng khóa bí mật của họ nên xác minh người gửi, tính toàn vẹn và chống chối bỏ, nhưng <b>không xác minh người nhận thông điệp</b>.", "source": "Answers - Quizit.online.pdf (tr.22)", "pdfWarning": null}, {"id": "Q027", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Nhận định nào sau đây đúng về tiêu chuẩn mật mã khóa công khai PKCS (Public-Key Cryptography Standards)?", "options": ["Được chấp nhận rộng rãi trong ngành", "Chỉ dùng riêng cho thuật toán mã hóa đối xứng DES", "Là một thuật toán hàm băm thay thế cho MD5", "Chỉ áp dụng cho mạng nội bộ không kết nối Internet"], "correctIndex": 0, "explanationHtml": "<b>PKCS</b> là bộ tiêu chuẩn mật mã khóa công khai do RSA Laboratories khởi xướng (như PKCS#1 cho RSA, PKCS#7, PKCS#12...) và <b>được chấp nhận rộng rãi trong toàn ngành công nghiệp CNTT</b>.", "source": "Answers - Quizit.online.pdf (tr.22)", "pdfWarning": null}, {"id": "Q028", "kind": "theory", "category": "theory_hash_sig", "categoryLabel": "Lý thuyết: MD5, Chữ ký số & PKI", "questionHtml": "Một tổ chức cần quản lý việc cấp, lưu trữ và xác thực các chứng chỉ kỹ thuật số cho nhiều người dùng. Thành phần nào phù hợp nhất với yêu cầu này?", "options": ["Cơ sở hạ tầng khóa công khai (PKI)", "Hàm băm một chiều MD5", "Thuật toán mã khối AES", "Hệ mã thay thế đa chữ cái Vigenère"], "correctIndex": 0, "explanationHtml": "<b>PKI (Public Key Infrastructure — Cơ sở hạ tầng khóa công khai)</b> bao gồm CA, RA, kho lưu trữ chứng chỉ... chuyên dùng để cấp phát, quản lý, thu hồi và xác thực chứng chỉ số.", "source": "Answers - Quizit.online.pdf (tr.23)", "pdfWarning": null}, {"id": "Q029", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong hệ mã Vigenère, mỗi khối bản rõ được mã hóa có độ dài bao nhiêu ký tự?", "options": ["m ký tự (bằng độ dài khóa k)", "Cố định luôn là 2 ký tự", "Cố định 64 ký tự", "Luôn là 1 ký tự duy nhất với một phép dịch cố định"], "correctIndex": 0, "explanationHtml": "Hệ mã Vigenère với từ khóa độ dài <i>m</i> chia bản rõ thành các khối có độ dài <b><i>m</i> ký tự</b>, mỗi vị trí trong khối dịch chuyển theo ký tự tương ứng của khóa.", "source": "Answers - Quizit.online.pdf (tr.2, 4)", "pdfWarning": null}, {"id": "Q030", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Khi áp dụng khóa \"USE\" cho một bản rõ dài hơn 3 ký tự trong hệ mã Vigenère, cách ghép khóa nào phản ánh đúng nguyên tắc lặp khóa?", "options": ["Lặp khóa thành chuỗi USEUSEUSE… để ghép lần lượt với bản rõ", "Chỉ mã hóa 3 ký tự đầu tiên rồi giữ nguyên phần còn lại", "Đảo ngược khóa thành ESU cho các khối tiếp theo", "Thêm ký tự Z vào cuối khóa cho đến khi bằng độ dài bản rõ"], "correctIndex": 0, "explanationHtml": "Trong Vigenère chuẩn, từ khóa được <b>lặp lại tuần hoàn</b> (USEUSEUSE…) cho tới khi khớp hoàn toàn độ dài bản rõ.", "source": "Answers - Quizit.online.pdf (tr.3–4)", "pdfWarning": null}, {"id": "Q031", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Bảng Vigenère (Vigenère square / tabula recta) có cấu trúc như thế nào?", "options": ["26 hàng và 26 cột", "5 hàng và 5 cột", "16 hàng và 16 cột", "25 hàng và 25 cột"], "correctIndex": 0, "explanationHtml": "Bảng Vigenère gồm <b>26 hàng và 26 cột</b> ứng với 26 chữ cái tiếng Anh (A–Z), mỗi hàng là một phép dịch vòng Caesar khác nhau.", "source": "Answers - Quizit.online.pdf (tr.28)", "pdfWarning": null}, {"id": "Q032", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mã hóa trong mật mã Vigenère được thực hiện bằng phương pháp nào?", "options": ["Hình vuông Vigenère (bảng Vigenère 26×26)", "Phép nhân ma trận modulo 26", "Ma trận lưới khóa 5×5 gộp I và J", "Lũy thừa modulo theo hai số nguyên tố lớn"], "correctIndex": 0, "explanationHtml": "Mật mã Vigenère thực hiện tra cứu hoặc cộng modulo dựa trên <b>Hình vuông Vigenère (Vigenère square)</b>.", "source": "Answers - Quizit.online.pdf (tr.29)", "pdfWarning": null}, {"id": "Q033", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mã hóa trong mật mã Autokey (khóa tự động) được thực hiện bằng phương pháp nào?", "options": ["Bảng Vigenère", "Ma trận khóa 5×5 Playfair", "Mạng Feistel 16 vòng", "Phép nhân ma trận Hill"], "correctIndex": 0, "explanationHtml": "Mật mã Autokey nối trực tiếp bản rõ vào sau từ khóa mồi rồi thực hiện mã hóa bằng <b>Bảng Vigenère</b> (tương đương cộng mod 26 từng ký tự).", "source": "Answers - Quizit.online.pdf (tr.28)", "pdfWarning": null}, {"id": "Q034", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong các mật mã sau, mật mã nào luôn tạo ra bản rõ và bản mã có cùng số lượng chữ cái?", "options": ["Mật mã Vigenère", "Mật mã Playfair (có thể thêm ký tự đệm X khi gặp cặp trùng hoặc độ dài lẻ)", "Mật mã RSA có đệm OAEP", "Mật mã khối AES với padding PKCS#7"], "correctIndex": 0, "explanationHtml": "<b>Mật mã Vigenère</b> mã hóa 1–1 từng ký tự nên bản rõ và bản mã luôn có <b>cùng số lượng chữ cái</b> (ngược lại, Playfair có thể tăng độ dài vì phải chèn ký tự đệm X).", "source": "Answers - Quizit.online.pdf (tr.33)", "pdfWarning": null}, {"id": "Q035", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã Vigenère là một ví dụ về loại mật mã nào?", "options": ["Mật mã đa ký tự (đa chữ cái — polyalphabetic)", "Mật mã thay thế đơn chữ cái cố định", "Mật mã hoán vị cột", "Mật mã khóa công khai"], "correctIndex": 0, "explanationHtml": "Vigenère dùng nhiều bảng chữ cái thay thế khác nhau tùy theo vị trí ký tự của khóa, nên thuộc nhóm <b>mật mã đa chữ cái / đa ký tự</b>.", "source": "Answers - Quizit.online.pdf (tr.31)", "pdfWarning": null}, {"id": "Q036", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Phát biểu nào xác định đúng khái niệm <b>mật mã đa chữ cái</b> (polyalphabetic cipher)?", "options": ["Dùng nhiều phép thay thế tại các vị trí khác nhau", "Chỉ dùng đúng một phép dịch cố định cho toàn bộ văn bản", "Chỉ hoán đổi thứ tự các ký tự mà không đổi giá trị chữ cái", "Luôn sử dụng cặp khóa công khai và khóa bí mật"], "correctIndex": 0, "explanationHtml": "Đặc trưng của mật mã đa chữ cái là cùng một chữ cái bản rõ có thể biến thành các chữ cái bản mã khác nhau vì <b>dùng nhiều phép thay thế tại các vị trí khác nhau</b>.", "source": "Answers - Quizit.online.pdf (tr.35)", "pdfWarning": null}, {"id": "Q037", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã nào sau đây <b>KHÔNG</b> thuộc loại mật mã đa chữ cái? (Theo đáp án đề ôn Quizit)", "options": ["Mật mã nhãn", "Mật mã Vigenère", "Mật mã Autokey", "Mật mã Vernam (One-time pad)"], "correctIndex": 0, "explanationHtml": "Vigenère, Autokey và Vernam đều là mật mã đa chữ cái; đáp án không thuộc loại này trong ngân hàng câu hỏi là <b>Mật mã nhãn</b>.", "source": "Answers - Quizit.online.pdf (tr.29)", "pdfWarning": null}, {"id": "Q038", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong hệ mã Hill, nếu bản rõ được biểu diễn bởi vectơ cột <i>x</i> và khóa bởi ma trận <i>K</i>, công thức mã hóa là gì?", "options": ["y = Kx (mod 26)", "y = K + x (mod 26)", "y = x<sup>K</sup> (mod 26)", "y = K<sup>−1</sup> + x (mod 26)"], "correctIndex": 0, "explanationHtml": "Trong hệ mã Hill theo quy ước của môn học, hàm mã hóa là phép nhân ma trận khóa với vectơ cột bản rõ: <b>y = Kx (mod 26)</b>.", "source": "Answers - Quizit.online.pdf (tr.6, 12, 14)", "pdfWarning": null}, {"id": "Q039", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong hệ mã Hill với hàm mã <i>y = Kx</i>, đại lượng <i>x</i> biểu diễn thành phần nào?", "options": ["Vectơ bản rõ", "Ma trận khóa bí mật", "Vectơ bản mã", "Định thức của ma trận khóa"], "correctIndex": 0, "explanationHtml": "Trong công thức <i>y = Kx</i>: <b><i>x</i> là vectơ bản rõ</b>, <i>K</i> là ma trận khóa, và <i>y</i> là vectơ bản mã.", "source": "Answers - Quizit.online.pdf (tr.9)", "pdfWarning": null}, {"id": "Q040", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Khi mã hóa các cặp chữ cái bằng hệ mã Hill với bảng chữ cái tiếng Anh 26 chữ, các phép tính số học được thực hiện theo môđun nào?", "options": ["Môđun 26", "Môđun 25", "Môđun 27", "Môđun 16"], "correctIndex": 0, "explanationHtml": "Bảng chữ cái tiếng Anh có 26 ký tự (A=0…Z=25) nên mọi phép toán cộng, nhân và nghịch đảo trong hệ mã Hill đều tính theo <b>môđun 26</b>.", "source": "Answers - Quizit.online.pdf (tr.7)", "pdfWarning": null}, {"id": "Q041", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong các bài toán mã hóa Hill cho cặp 2 chữ cái, khóa <i>k</i> có dạng nào?", "options": ["Một ma trận 2 × 2", "Một số nguyên duy nhất", "Một ma trận 5 × 5", "Một chuỗi nhị phân 64 bit"], "correctIndex": 0, "explanationHtml": "Khi mã hóa từng cặp 2 chữ cái (vectơ 2×1), khóa <i>k</i> trong hệ mã Hill phải là <b>một ma trận vuông 2 × 2</b> khả nghịch theo mod 26.", "source": "Answers - Quizit.online.pdf (tr.12)", "pdfWarning": null}, {"id": "Q042", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Khi mã hóa một bản rõ gồm hai chữ cái bằng hệ mã Hill với ma trận khóa 2 × 2, kết quả thu được có dạng nào?", "options": ["Một cặp chữ cái", "Một chữ cái duy nhất", "Một ma trận 2 × 2 mới", "Một chuỗi 6 chữ cái"], "correctIndex": 0, "explanationHtml": "Nhân ma trận khóa 2×2 với vectơ cột 2×1 tạo ra vectơ bản mã 2×1, đổi ngược sang chữ cái cho <b>một cặp chữ cái</b>.", "source": "Answers - Quizit.online.pdf (tr.12)", "pdfWarning": null}, {"id": "Q043", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Hai bài toán Hill dùng cùng một ma trận khóa <i>K</i> nhưng cho bản rõ lần lượt là \"ve\" và \"ry\" thì tạo ra hai bản mã khác nhau (\"VU\" và \"NG\"). Giải thích nào phù hợp nhất?", "options": ["Kết quả phụ thuộc vào cả khóa và bản rõ", "Hệ mã Hill tạo ra bản mã ngẫu nhiên mỗi lần chạy", "Mỗi lần mã hóa phải đổi sang môđun khác nhau", "Chỉ chữ cái đầu tiên mới ảnh hưởng đến kết quả"], "correctIndex": 0, "explanationHtml": "Vì <i>y = Kx mod 26</i> là hàm của cả ma trận khóa <i>K</i> lẫn vectơ bản rõ <i>x</i>, nên cùng khóa nhưng thay đổi bản rõ sẽ cho ra <b>kết quả khác nhau</b>.", "source": "Answers - Quizit.online.pdf (tr.9)", "pdfWarning": null}, {"id": "Q044", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Nếu mã hóa toàn bộ văn bản rõ \"SECRET\" (6 chữ cái) thành một khối duy nhất bằng mật mã Hill, kích thước của ma trận khóa là bao nhiêu?", "options": ["6 × 6", "3 × 3", "2 × 2", "5 × 5"], "correctIndex": 0, "explanationHtml": "Để nhân ma trận khóa vuông <i>K</i> với vectơ khối bản rõ dài <i>m = 6</i> ký tự (\"SECRET\"), ma trận khóa phải có kích thước <b>6 × 6</b>.", "source": "Answers - Quizit.online.pdf (tr.28)", "pdfWarning": null}, {"id": "Q045", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mã hóa trong mật mã Hill được thực hiện bằng phương pháp nào?", "options": ["Phép nhân ma trận", "Hình vuông Vigenère", "Lưới chữ cái 5 × 5", "Lũy thừa môđun RSA"], "correctIndex": 0, "explanationHtml": "Mật mã Hill mã hóa từng khối ký tự bằng <b>phép nhân ma trận</b> khóa <i>K</i> với vectơ bản rõ <i>x</i> theo modulo 26.", "source": "Answers - Quizit.online.pdf (tr.29)", "pdfWarning": null}, {"id": "Q046", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã Hill thuộc lĩnh vực toán học nào?", "options": ["Đại số ma trận (Đại số tuyến tính)", "Lý thuyết đồ thị", "Giải tích phức", "Hình học không gian"], "correctIndex": 0, "explanationHtml": "Vì hoạt động dựa trên ma trận khóa, định thức và ma trận nghịch đảo theo modulo 26, mật mã Hill thuộc lĩnh vực <b>Đại số ma trận (Đại số tuyến tính)</b>.", "source": "Answers - Quizit.online.pdf (tr.30)", "pdfWarning": null}, {"id": "Q047", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã Hill là một ví dụ về loại mật mã nào?", "options": ["Mật mã thay thế", "Mật mã hoán vị cột", "Mật mã dòng (stream cipher)", "Mật mã khóa công khai"], "correctIndex": 0, "explanationHtml": "Mật mã Hill là một <b>mật mã thay thế</b> (cụ thể là thay thế đa khối / polygraphic substitution).", "source": "Answers - Quizit.online.pdf (tr.29)", "pdfWarning": null}, {"id": "Q048", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã nào là mật mã đa hình (polygraphic) đầu tiên có thể hoạt động dễ dàng trên nhiều hơn ba chữ cái cùng một lúc?", "options": ["Mật mã Hill sử dụng phép biến đổi ma trận", "Mật mã Playfair sử dụng lưới 5 × 5", "Mật mã Caesar dịch chuyển đơn", "Mật mã Affine bậc nhất"], "correctIndex": 0, "explanationHtml": "Trong lịch sử mật mã học, <b>Mật mã Hill sử dụng phép biến đổi ma trận</b> là mật mã thay thế đa khối đầu tiên dễ dàng xử lý đồng thời khối <b>nhiều hơn 3 chữ cái</b> (ví dụ ma trận 4×4, 6×6…).", "source": "Answers - Quizit.online.pdf (tr.35)", "pdfWarning": null}, {"id": "Q049", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Để có thể giải mã được trong mật mã Hill, ma trận khóa <i>K</i> được sử dụng phải có tính chất nào?", "options": ["Là ma trận khả nghịch (có ma trận nghịch đảo K<sup>−1</sup> theo mod 26)", "Là ma trận có định thức bằng 0", "Là ma trận toàn số chẵn", "Là ma trận chỉ có 1 hàng và 26 cột"], "correctIndex": 0, "explanationHtml": "Để giải mã <i>x = K<sup>−1</sup>y mod 26</i>, ma trận khóa <i>K</i> bắt buộc phải <b>khả nghịch theo mod 26</b>, tức tồn tại ma trận nghịch đảo (điều kiện: <code>gcd(det(K), 26) = 1</code>).", "source": "Answers - Quizit.online.pdf (tr.31)", "pdfWarning": null}, {"id": "Q050", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã thay thế đa hình / nhiều đồ họa (polygraphic substitution) được hiểu là gì?", "options": ["Thay thế các ký tự theo từng khối (nhóm) chữ cái", "Thay thế mỗi chữ cái độc lập bằng một hình vẽ", "Chỉ đổi chỗ các chữ cái trong câu mà giữ nguyên ký tự", "Nén nhiều hình ảnh thành một chuỗi văn bản"], "correctIndex": 0, "explanationHtml": "<b>Polygraphic substitution</b> (thay thế đa hình / đa khối) thay thế đồng thời cả một <b>khối gồm nhiều chữ cái</b> (ví dụ cặp 2 chữ trong Playfair, hoặc khối <i>m</i> chữ trong Hill).", "source": "Answers - Quizit.online.pdf (tr.31, 35)", "pdfWarning": null}, {"id": "Q051", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong các mật mã cổ điển (Caesar, thay thế đơn bảng, Playfair, Hill), mật mã nào khó phá vỡ nhất bằng phương pháp phân tích tần suất chữ cái đơn?", "options": ["Mật mã Hill", "Mật mã Caesar", "Mật mã thay thế đơn chữ cái", "Mật mã Atbash"], "correctIndex": 0, "explanationHtml": "<b>Mật mã Hill</b> trộn tuyến tính toàn bộ khối <i>m</i> ký tự qua phép nhân ma trận nên che giấu tần suất xuất hiện của từng chữ cái đơn (và cả cặp/bộ chữ khi <i>m</i> lớn) rất hiệu quả.", "source": "Answers - Quizit.online.pdf (tr.30)", "pdfWarning": null}, {"id": "Q052", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong nhóm mật mã thay thế cổ điển (Caesar, thay thế đơn bảng, Affine, Playfair), mật mã nào khó phá vỡ nhất bằng phân tích tần suất chữ cái đơn?", "options": ["Mật mã Playfair", "Mật mã Caesar", "Mật mã Affine", "Mật mã dịch chuyển k = 3"], "correctIndex": 0, "explanationHtml": "Vì <b>Playfair</b> mã hóa theo từng cặp 2 chữ cái (676 cặp thay vì 26 chữ đơn), tần suất chữ cái đơn bị làm phẳng đáng kể nên khó phá bằng phân tích tần suất hơn hẳn Caesar hay Affine.", "source": "Answers - Quizit.online.pdf (tr.30)", "pdfWarning": null}, {"id": "Q053", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã nào sau đây là mật mã thay thế cặp chữ cái (digram) đầu tiên trong lịch sử?", "options": ["Mật mã Playfair", "Mật mã Hill", "Mật mã Vigenère", "Mật mã Affine"], "correctIndex": 0, "explanationHtml": "<b>Mật mã Playfair</b> (phát minh năm 1854) là mật mã thay thế cặp chữ cái đầu tiên được ứng dụng thực tế (trong đề Quizit tiếng Việt ghi rút gọn là \"mật mã thay thế đầu tiên\").", "source": "Answers - Quizit.online.pdf (tr.30)", "pdfWarning": null}, {"id": "Q054", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Tên gọi khác của mật mã Playfair là gì?", "options": ["Mật mã Wheatstone Playfair", "Mật mã Euclid Playfair", "Mật mã Caesar Playfair", "Mật mã Vigenère Playfair"], "correctIndex": 0, "explanationHtml": "Mật mã này do Charles Wheatstone phát minh năm 1854 và được Huân tước Playfair quảng bá rộng rãi, nên còn gọi là <b>Mật mã Wheatstone Playfair</b>.", "source": "Answers - Quizit.online.pdf (tr.33)", "pdfWarning": null}, {"id": "Q055", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Mật mã Playfair là một ví dụ về loại mật mã nào?", "options": ["Mật mã đa ký tự (polygraphic / thay thế theo cặp ký tự)", "Mật mã thay thế đơn ký tự", "Mật mã dòng (stream cipher)", "Mật mã khóa công khai"], "correctIndex": 0, "explanationHtml": "Mật mã Playfair xử lý văn bản theo từng khối 2 ký tự (digraph/digram) nên thuộc nhóm <b>mật mã đa ký tự</b>.", "source": "Answers - Quizit.online.pdf (tr.31)", "pdfWarning": null}, {"id": "Q056", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Quy tắc mã hóa trong mật mã Playfair là gì nếu hai chữ cái trong cùng một cặp giống hệt nhau (ví dụ \"LL\")?", "options": ["Thêm một ký tự quy ước (thường là 'X') vào giữa cặp chữ", "Xóa bỏ một chữ cái đi để khỏi bị trùng", "Giữ nguyên cả hai chữ cái không mã hóa", "Đổi cả hai chữ sang chữ A"], "correctIndex": 0, "explanationHtml": "Trong Playfair, không được phép mã hóa cặp hai chữ giống nhau nên ta phải <b>chèn thêm một ký tự đệm quy ước (thường là 'X' hoặc 'Q') vào giữa cặp chữ</b>.", "source": "Answers - Quizit.online.pdf (tr.32)", "pdfWarning": null}, {"id": "Q057", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong mật mã Playfair, nếu hai chữ cái trong một cặp xuất hiện <b>cùng một hàng</b>, chúng được mã hóa thay thế như thế nào?", "options": ["Bằng chữ ngay bên phải trong cùng hàng (vòng tròn)", "Bằng chữ ngay bên trái trong cùng hàng", "Bằng chữ ngay bên dưới trong cùng cột", "Hoán đổi vị trí hai chữ cái cho nhau"], "correctIndex": 0, "explanationHtml": "Quy tắc mã hóa Playfair cho cặp <b>cùng hàng</b>: thay mỗi chữ bằng <b>chữ ngay bên phải trong cùng hàng</b> (nếu ở cột cuối thì vòng về cột đầu hàng đó).", "source": "Answers - Quizit.online.pdf (tr.32)", "pdfWarning": null}, {"id": "Q058", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong mật mã Playfair, nếu hai chữ cái trong một cặp xuất hiện <b>cùng một cột</b>, chúng được mã hóa thay thế như thế nào?", "options": ["Bằng chữ ngay bên dưới trong cùng cột (vòng tròn)", "Bằng chữ ngay bên trên trong cùng cột", "Bằng chữ ngay bên phải trong cùng hàng", "Giữ nguyên cả hai chữ cái"], "correctIndex": 0, "explanationHtml": "Quy tắc mã hóa Playfair cho cặp <b>cùng cột</b>: thay mỗi chữ bằng <b>chữ ngay bên dưới trong cùng cột</b> (nếu ở hàng cuối thì vòng lên hàng đầu cột đó).", "source": "Answers - Quizit.online.pdf (tr.32)", "pdfWarning": null}, {"id": "Q059", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Một cặp chữ trong Playfair nằm cùng hàng, còn một cặp khác nằm cùng cột. Phương án nào mô tả đúng quy tắc mã hóa cho cả hai trường hợp?", "options": ["Cặp cùng hàng lấy chữ bên phải; cặp cùng cột lấy chữ bên dưới", "Cặp cùng hàng lấy chữ bên trái; cặp cùng cột lấy chữ bên trên", "Cặp cùng hàng lấy chữ bên dưới; cặp cùng cột lấy chữ bên phải", "Cả hai trường hợp đều đổi chỗ hai chữ cái cho nhau"], "correctIndex": 0, "explanationHtml": "Tóm tắt nhanh khi mã hóa Playfair: <b>Cùng hàng → sang phải</b>; <b>Cùng cột → xuống dưới</b> (khi giải mã thì ngược lại: sang trái / lên trên).", "source": "Answers - Quizit.online.pdf (tr.34)", "pdfWarning": null}, {"id": "Q060", "kind": "theory", "category": "theory_classic", "categoryLabel": "Lý thuyết: Mật mã cổ điển", "questionHtml": "Trong mật mã Playfair, nếu hai chữ cái trong một cặp <b>không nằm cùng hàng cũng không nằm cùng cột</b>, quy tắc mã hóa nào được áp dụng?", "options": ["Dùng hai đỉnh còn lại của hình chữ nhật (mỗi chữ lấy theo hàng của mình và cột của chữ kia)", "Dịch cả hai chữ sang phải 1 cột", "Dịch cả hai chữ xuống dưới 1 hàng", "Chèn thêm chữ X vào giữa hai chữ cái"], "correctIndex": 0, "explanationHtml": "Hai chữ cái khác hàng và khác cột tạo thành hai góc đối diện của một hình chữ nhật trong lưới 5×5; khi mã hóa (và giải mã), chúng được thay bằng <b>hai đỉnh còn lại của hình chữ nhật đó</b> (giữ nguyên hàng của từng chữ).", "source": "Answers - Quizit.online.pdf (tr.32)", "pdfWarning": null}, {"id": "Q061", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "RSA là viết tắt của cụm từ nào (tên ba nhà nghiên cứu sáng lập)?", "options": ["Rivest – Shamir – Adleman", "Rijndael – Shannon – Adleman", "Rivest – Schnorr – Diffie", "Rabin – Shamir – ElGamal"], "correctIndex": 0, "explanationHtml": "Thuật toán <b>RSA</b> được đặt theo chữ cái đầu họ của 3 tác giả công bố năm 1977 tại MIT: Ron <b>Rivest</b>, Adi <b>Shamir</b> và Leonard <b>Adleman</b>.", "source": "Answers - Quizit.online.pdf (tr.36)", "pdfWarning": null}, {"id": "Q062", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Thuật toán RSA thuộc loại thuật toán mật mã nào?", "options": ["Thuật toán mã hóa khóa công khai (bất đối xứng)", "Thuật toán mã hóa khối đối xứng", "Thuật toán hàm băm một chiều", "Thuật toán mã hóa thay thế cổ điển"], "correctIndex": 0, "explanationHtml": "<b>RSA</b> là thuật toán <b>mã hóa khóa công khai (bất đối xứng)</b> kinh điển sử dụng một cặp khóa liên kết toán học: khóa công khai (n, e) và khóa bí mật (n, d).", "source": "Answers - Quizit.online.pdf (tr.39)", "pdfWarning": null}, {"id": "Q063", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Trong các lựa chọn sau, thuật toán mã hóa bất đối xứng nào được xem là an toàn và tiêu chuẩn nhất?", "options": ["RSA", "DES", "Caesar", "MD5"], "correctIndex": 0, "explanationHtml": "<b>RSA</b> là thuật toán mã hóa bất đối xứng an toàn và phổ biến nhất trong nhóm lựa chọn (DES là đối xứng khóa yếu 56 bit, Caesar là mã cổ điển, MD5 là hàm băm).", "source": "Answers - Quizit.online.pdf (tr.21–22)", "pdfWarning": null}, {"id": "Q064", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Thuật toán mã hóa bất đối xứng nào sử dụng các số nguyên tố lớn trong quá trình tạo khóa?", "options": ["RSA", "AES", "DES", "Vigenère"], "correctIndex": 0, "explanationHtml": "<b>RSA</b> chọn hai số nguyên tố lớn <i>p</i> và <i>q</i> để tính <i>n = p·q</i> và <i>φ(n) = (p−1)(q−1)</i> trong quá trình sinh cặp khóa.", "source": "Answers - Quizit.online.pdf (tr.27)", "pdfWarning": null}, {"id": "Q065", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Trong RSA, với hai số nguyên tố lớn <i>p</i> và <i>q</i> (<i>n = pq</i>), hàm phi Euler Φ(n) được tính như thế nào?", "options": ["(p − 1)(q − 1)", "p × q", "(p + 1)(q + 1)", "p + q − 1"], "correctIndex": 0, "explanationHtml": "Với hai số nguyên tố phân biệt <i>p</i> và <i>q</i>, số lượng các số nguyên dương nhỏ hơn <i>n = pq</i> và nguyên tố cùng nhau với <i>n</i> là <b>Φ(n) = (p − 1)(q − 1)</b>.", "source": "Answers - Quizit.online.pdf (tr.41)", "pdfWarning": null}, {"id": "Q066", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Trong RSA, vì sao số mũ công khai <i>e</i> bắt buộc phải nguyên tố cùng nhau với φ(n) khi xây dựng khóa?", "options": ["Để tồn tại nghịch đảo modulo tạo ra khóa bí mật d", "Để đảm bảo n luôn là số chẵn", "Để tốc độ tính hàm băm MD5 nhanh hơn", "Để e và d luôn bằng nhau"], "correctIndex": 0, "explanationHtml": "Điều kiện cần và đủ để phương trình <i>e·d ≡ 1 (mod φ(n))</i> có nghiệm duy nhất <i>d</i> là <b>gcd(e, φ(n)) = 1</b> — tức là <b>để tồn tại nghịch đảo modulo tạo ra d</b>.", "source": "Answers - Quizit.online.pdf (tr.38)", "pdfWarning": null}, {"id": "Q067", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Trong RSA, vì sao một giá trị số mũ <i>e</i> nào đó (với 1 &lt; e &lt; φ(n)) bị loại và <b>KHÔNG</b> phải là lựa chọn phù hợp cho khóa công khai?", "options": ["Vì e không nguyên tố cùng nhau với φ(n) (tức gcd(e, φ(n)) ≠ 1)", "Vì e là một số nguyên tố lẻ", "Vì e nhỏ hơn giá trị p và q", "Vì e không chia hết cho 2"], "correctIndex": 0, "explanationHtml": "Điều kiện duy nhất để chọn <i>e</i> (1 &lt; e &lt; φ(n)) là <b>gcd(e, φ(n)) = 1</b>. Nếu <i>e</i> không nguyên tố cùng nhau với φ(n) thì không tồn tại nghịch đảo <i>d = e<sup>−1</sup> mod φ(n)</i>.", "source": "Answers - Quizit.online.pdf (tr.38 — đã chuẩn hóa từ câu hỏi p=47, q=53)", "pdfWarning": "Quizit PDF (tr.38) lấy ví dụ p=47, q=53, φ(n)=2448 và hỏi vì sao e=19 không phù hợp — thực tế φ(n)=2392 và gcd(19, 2392) = gcd(19, 2448) = 1 nên e=19 vẫn hợp lệ; nguyên tắc lý thuyết đúng là loại e khi gcd(e, φ(n)) ≠ 1."}, {"id": "Q068", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Một hệ mã hóa như RSA được gọi là hệ mã hóa khóa công khai vì lý do nào sau đây?", "options": ["Khóa công khai được công bố rộng rãi dùng để mã hóa thông điệp", "Cả người gửi và người nhận đều giữ bí mật chung một khóa duy nhất", "Khóa bí mật được gửi công khai kèm theo bản mã", "Không cần sử dụng bất kỳ khóa nào khi giải mã"], "correctIndex": 0, "explanationHtml": "Trong hệ mật mã khóa công khai, <b>khóa công khai dùng để mã hóa thông điệp</b> có thể chia sẻ cho bất kỳ ai mà không làm lộ khóa bí mật dùng để giải mã.", "source": "Answers - Quizit.online.pdf (tr.38)", "pdfWarning": null}, {"id": "Q069", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Theo tài liệu Quizit, RSA sử dụng những phép tính môđun nào trong quá trình tạo khóa và mã hóa/giải mã?", "options": ["Phép cộng modulo và lũy thừa modulo", "Phép trừ thập phân và phép lấy căn bậc hai", "Phép dịch bit XOR và bảng S-Box", "Phép hoán vị hàng cột trên ma trận 5×5"], "correctIndex": 0, "explanationHtml": "RSA dựa trên số học môđun (các phép toán môđun, Euclid mở rộng và <b>lũy thừa modulo</b> <i>x<sup>e</sup> mod n</i>, <i>y<sup>d</sup> mod n</i>). Đáp án chuẩn theo Quizit PDF tr.37 là <b>Phép cộng modulo và lũy thừa modulo</b>.", "source": "Answers - Quizit.online.pdf (tr.36–37)", "pdfWarning": null}, {"id": "Q070", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Khi mã hóa dữ liệu bằng RSA, thông điệp gốc được chia thành các khối số <i>M</i> có kích thước như thế nào?", "options": ["Nhỏ hơn kích thước khóa công khai (0 ≤ M < n)", "Lớn hơn bình phương của n", "Bằng đúng φ(n) + 1", "Cố định đúng 26 bit không phụ thuộc vào khóa"], "correctIndex": 0, "explanationHtml": "Do mọi phép mã hóa và giải mã RSA đều lấy dư theo môđun <i>n</i>, mỗi khối thông điệp <i>M</i> bắt buộc phải <b>nhỏ hơn kích thước khóa công khai (M &lt; n)</b> để giải mã khôi phục duy nhất được bản rõ.", "source": "Answers - Quizit.online.pdf (tr.37)", "pdfWarning": null}, {"id": "Q071", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Tại sao thuật toán RSA được coi là một thuật toán mã hóa mạnh?", "options": ["Vì việc giải mã thông điệp trong RSA không có khóa bí mật là rất phức tạp (dựa trên bài toán phân tích thừa số nguyên tố lớn)", "Vì RSA chỉ dùng khóa dài 56 bit nên rất nhỏ gọn", "Vì RSA không thể giải mã ngược lại thành bản rõ", "Vì RSA thay thế từng chữ cái bằng bảng dịch Caesar"], "correctIndex": 0, "explanationHtml": "Độ an toàn của RSA dựa trên độ khó tính toán của bài toán phân tích số nguyên lớn <i>n = p·q</i> ra thừa số nguyên tố, khiến <b>việc giải mã thông điệp khi không có khóa bí mật cực kỳ phức tạp</b>.", "source": "Answers - Quizit.online.pdf (tr.39)", "pdfWarning": null}, {"id": "Q072", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Thuật toán RSA có thể được sử dụng để thực hiện những thao tác nào sau đây?", "options": ["Mã hóa dữ liệu, Giải mã dữ liệu và Tạo/xác minh chữ ký số (Cả ba thao tác)", "Chỉ mã hóa dữ liệu", "Chỉ giải mã dữ liệu", "Chỉ tạo chữ ký số"], "correctIndex": 0, "explanationHtml": "RSA hỗ trợ đầy đủ <b>cả ba thao tác</b>: mã hóa (bằng khóa công khai), giải mã (bằng khóa bí mật), và ký số / xác thực chữ ký số.", "source": "Answers - Quizit.online.pdf (tr.39)", "pdfWarning": null}, {"id": "Q073", "kind": "theory", "category": "theory_rsa", "categoryLabel": "Lý thuyết: Hệ mã RSA", "questionHtml": "Thuật toán RSA được sử dụng phổ biến trong giao thức mạng nào sau đây?", "options": ["HTTPS (TLS/SSL)", "ICMP (Ping)", "ARP", "TFTP"], "correctIndex": 0, "explanationHtml": "RSA được ứng dụng rộng rãi trong <b>HTTPS (TLS/SSL)</b> để xác thực chứng chỉ số của máy chủ và trao đổi khóa phiên an toàn.", "source": "Answers - Quizit.online.pdf (tr.39)", "pdfWarning": null}, {"id": "Q074", "kind": "calc", "category": "calc_caesar", "categoryLabel": "Tính toán: Mã Caesar", "questionHtml": "Cho bản rõ <b>“center”</b> với khóa <b>k = 5</b>. Khi mã hóa theo hệ mã dịch chuyển (Caesar) ta thu được bản mã nào?", "options": ["HJSYJW", "XZIOZM", "IJSYJX", "HKSYJW"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Caesar: <code>y = (x + 5) mod 26</code>.<br>• C(2): (2+5) mod 26 = 7 mod 26 = 7 → H<br>• E(4): (4+5) mod 26 = 9 mod 26 = 9 → J<br>• N(13): (13+5) mod 26 = 18 mod 26 = 18 → S<br>• T(19): (19+5) mod 26 = 24 mod 26 = 24 → Y<br>• E(4): (4+5) mod 26 = 9 mod 26 = 9 → J<br>• R(17): (17+5) mod 26 = 22 mod 26 = 22 → W<br>⇒ Kết quả: <b>HJSYJW</b>.", "source": "Bài tập mã hoá Ceasra.docx (Bài 1)", "pdfWarning": null}, {"id": "Q075", "kind": "calc", "category": "calc_caesar", "categoryLabel": "Tính toán: Mã Caesar", "questionHtml": "Cho bản rõ <b>“moday”</b> với khóa <b>k = 18</b>. Khi mã hóa theo hệ mã dịch chuyển (Caesar) ta thu được bản mã nào?", "options": ["EGVSQ", "UWLIG", "FGVSQ", "EHVSQ"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Caesar: <code>y = (x + 18) mod 26</code>.<br>• M(12): (12+18) mod 26 = 30 mod 26 = 4 → E<br>• O(14): (14+18) mod 26 = 32 mod 26 = 6 → G<br>• D(3): (3+18) mod 26 = 21 mod 26 = 21 → V<br>• A(0): (0+18) mod 26 = 18 mod 26 = 18 → S<br>• Y(24): (24+18) mod 26 = 42 mod 26 = 16 → Q<br>⇒ Kết quả: <b>EGVSQ</b>.", "source": "Bài tập mã hoá Ceasra.docx (Bài 2)", "pdfWarning": null}, {"id": "Q076", "kind": "calc", "category": "calc_caesar", "categoryLabel": "Tính toán: Mã Caesar", "questionHtml": "Cho bản mã <b>“HJSYJW”</b> với khóa <b>k = 5</b>. Khi giải mã theo hệ mã dịch chuyển (Caesar) ta thu được bản rõ nào?", "options": ["CENTER", "MOXDOB", "DENTES", "CFNTER"], "correctIndex": 0, "explanationHtml": "Công thức giải mã Caesar: <code>x = (y − 5) mod 26</code>.<br>• H(7): (7-5) mod 26 = 2 mod 26 = 2 → C<br>• J(9): (9-5) mod 26 = 4 mod 26 = 4 → E<br>• S(18): (18-5) mod 26 = 13 mod 26 = 13 → N<br>• Y(24): (24-5) mod 26 = 19 mod 26 = 19 → T<br>• J(9): (9-5) mod 26 = 4 mod 26 = 4 → E<br>• W(22): (22-5) mod 26 = 17 mod 26 = 17 → R<br>⇒ Kết quả: <b>CENTER</b>.", "source": "Bài tập mã hoá Ceasra.docx (Bài 3)", "pdfWarning": null}, {"id": "Q077", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“exit”</b> và khóa <b>k = (15, 7)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["POXG", "IHQZ", "QPYH", "QOXG"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (15x + 7) mod 26</code>.<br>• E(4): (15×4+7) mod 26 = 67 mod 26 = 15 → P<br>• X(23): (15×23+7) mod 26 = 352 mod 26 = 14 → O<br>• I(8): (15×8+7) mod 26 = 127 mod 26 = 23 → X<br>• T(19): (15×19+7) mod 26 = 292 mod 26 = 6 → G<br>⇒ Bản mã: <b>POXG</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 48)", "pdfWarning": null}, {"id": "Q078", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“girl”</b> và khóa <b>k = (19, 7)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["RDSI", "KWLB", "SETJ", "SDSI"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (19x + 7) mod 26</code>.<br>• G(6): (19×6+7) mod 26 = 121 mod 26 = 17 → R<br>• I(8): (19×8+7) mod 26 = 159 mod 26 = 3 → D<br>• R(17): (19×17+7) mod 26 = 330 mod 26 = 18 → S<br>• L(11): (19×11+7) mod 26 = 216 mod 26 = 8 → I<br>⇒ Bản mã: <b>RDSI</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 49)", "pdfWarning": null}, {"id": "Q079", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“boy”</b> và khóa <b>k = (17, 5)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["WJX", "RES", "XKY", "XJX"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (17x + 5) mod 26</code>.<br>• B(1): (17×1+5) mod 26 = 22 mod 26 = 22 → W<br>• O(14): (17×14+5) mod 26 = 243 mod 26 = 9 → J<br>• Y(24): (17×24+5) mod 26 = 413 mod 26 = 23 → X<br>⇒ Bản mã: <b>WJX</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 50)", "pdfWarning": null}, {"id": "Q080", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“pell”</b> và khóa <b>k = (5, 19)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["QNWW", "XUDD", "ROXX", "RNWW"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (5x + 19) mod 26</code>.<br>• P(15): (5×15+19) mod 26 = 94 mod 26 = 16 → Q<br>• E(4): (5×4+19) mod 26 = 39 mod 26 = 13 → N<br>• L(11): (5×11+19) mod 26 = 74 mod 26 = 22 → W<br>• L(11): (5×11+19) mod 26 = 74 mod 26 = 22 → W<br>⇒ Bản mã: <b>QNWW</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 51)", "pdfWarning": null}, {"id": "Q081", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“crip”</b> và khóa <b>k = (7, 11)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["ZAPM", "OPEB", "ABQN", "AAPM"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (7x + 11) mod 26</code>.<br>• C(2): (7×2+11) mod 26 = 25 mod 26 = 25 → Z<br>• R(17): (7×17+11) mod 26 = 130 mod 26 = 0 → A<br>• I(8): (7×8+11) mod 26 = 67 mod 26 = 15 → P<br>• P(15): (7×15+11) mod 26 = 116 mod 26 = 12 → M<br>⇒ Bản mã: <b>ZAPM</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 52)", "pdfWarning": null}, {"id": "Q082", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“bear”</b> và khóa <b>k = (19, 3)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["WBDO", "TYAL", "XCEP", "XBDO"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (19x + 3) mod 26</code>.<br>• B(1): (19×1+3) mod 26 = 22 mod 26 = 22 → W<br>• E(4): (19×4+3) mod 26 = 79 mod 26 = 1 → B<br>• A(0): (19×0+3) mod 26 = 3 mod 26 = 3 → D<br>• R(17): (19×17+3) mod 26 = 326 mod 26 = 14 → O<br>⇒ Bản mã: <b>WBDO</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 53)", "pdfWarning": null}, {"id": "Q083", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“like”</b> và khóa <b>k = (11, 15)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["GZVH", "RKGS", "HAWI", "HZVH"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 15) mod 26</code>.<br>• L(11): (11×11+15) mod 26 = 136 mod 26 = 6 → G<br>• I(8): (11×8+15) mod 26 = 103 mod 26 = 25 → Z<br>• K(10): (11×10+15) mod 26 = 125 mod 26 = 21 → V<br>• E(4): (11×4+15) mod 26 = 59 mod 26 = 7 → H<br>⇒ Bản mã: <b>GZVH</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 54)", "pdfWarning": null}, {"id": "Q084", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“phap”</b> và khóa <b>k = (15, 7)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["YIHY", "RBAR", "ZJIZ", "ZIHY"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (15x + 7) mod 26</code>.<br>• P(15): (15×15+7) mod 26 = 232 mod 26 = 24 → Y<br>• H(7): (15×7+7) mod 26 = 112 mod 26 = 8 → I<br>• A(0): (15×0+7) mod 26 = 7 mod 26 = 7 → H<br>• P(15): (15×15+7) mod 26 = 232 mod 26 = 24 → Y<br>⇒ Bản mã: <b>YIHY</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 55)", "pdfWarning": null}, {"id": "Q085", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“milu”</b> và khóa <b>k = (19, 9)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["DFKZ", "UWBQ", "EGLA", "EFKZ"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (19x + 9) mod 26</code>.<br>• M(12): (19×12+9) mod 26 = 237 mod 26 = 3 → D<br>• I(8): (19×8+9) mod 26 = 161 mod 26 = 5 → F<br>• L(11): (19×11+9) mod 26 = 218 mod 26 = 10 → K<br>• U(20): (19×20+9) mod 26 = 389 mod 26 = 25 → Z<br>⇒ Bản mã: <b>DFKZ</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 56)", "pdfWarning": null}, {"id": "Q086", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“tea”</b> và khóa <b>k = (17, 11)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["WBL", "LQA", "XCM", "XBL"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (17x + 11) mod 26</code>.<br>• T(19): (17×19+11) mod 26 = 334 mod 26 = 22 → W<br>• E(4): (17×4+11) mod 26 = 79 mod 26 = 1 → B<br>• A(0): (17×0+11) mod 26 = 11 mod 26 = 11 → L<br>⇒ Bản mã: <b>WBL</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 57)", "pdfWarning": null}, {"id": "Q087", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“cato”</b> và khóa <b>k = (11, 7)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["DHIF", "WABY", "EIJG", "EHIF"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 7) mod 26</code>.<br>• C(2): (11×2+7) mod 26 = 29 mod 26 = 3 → D<br>• A(0): (11×0+7) mod 26 = 7 mod 26 = 7 → H<br>• T(19): (11×19+7) mod 26 = 216 mod 26 = 8 → I<br>• O(14): (11×14+7) mod 26 = 161 mod 26 = 5 → F<br>⇒ Bản mã: <b>DHIF</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 58)", "pdfWarning": null}, {"id": "Q088", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“small”</b> và khóa <b>k = (11, 3)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["TFDUU", "QCARR", "UGEVV", "UFDUU"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 3) mod 26</code>.<br>• S(18): (11×18+3) mod 26 = 201 mod 26 = 19 → T<br>• M(12): (11×12+3) mod 26 = 135 mod 26 = 5 → F<br>• A(0): (11×0+3) mod 26 = 3 mod 26 = 3 → D<br>• L(11): (11×11+3) mod 26 = 124 mod 26 = 20 → U<br>• L(11): (11×11+3) mod 26 = 124 mod 26 = 20 → U<br>⇒ Bản mã: <b>TFDUU</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 59)", "pdfWarning": null}, {"id": "Q089", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản mã <b>“FZR”</b> và khóa <b>k = (11, 15)</b>. Khi giải mã theo hệ mã Affine, ta thu được bản rõ nào?", "options": ["SIM", "SEU", "TIM", "SJM"], "correctIndex": 0, "explanationHtml": "Tìm nghịch đảo: <code>11<sup>−1</sup> mod 26 = 19</code> (vì 11×19 = 209 ≡ 1 mod 26).<br>Công thức giải mã: <code>x = 19(y − 15) mod 26</code>.<br>• F(5): 19×(5-15) mod 26 = -190 mod 26 = 18 → S<br>• Z(25): 19×(25-15) mod 26 = 190 mod 26 = 8 → I<br>• R(17): 19×(17-15) mod 26 = 38 mod 26 = 12 → M<br>⇒ Bản rõ: <b>SIM</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 60)", "pdfWarning": null}, {"id": "Q090", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“pin”</b> và khóa <b>k = (15, 7)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["YXU", "RQN", "ZYV", "ZXU"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (15x + 7) mod 26</code>.<br>• P(15): (15×15+7) mod 26 = 232 mod 26 = 24 → Y<br>• I(8): (15×8+7) mod 26 = 127 mod 26 = 23 → X<br>• N(13): (15×13+7) mod 26 = 202 mod 26 = 20 → U<br>⇒ Bản mã: <b>YXU</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 61)", "pdfWarning": null}, {"id": "Q091", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“clok”</b> và khóa <b>k = (19, 7)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["TINP", "MBGI", "UJOQ", "UINP"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (19x + 7) mod 26</code>.<br>• C(2): (19×2+7) mod 26 = 45 mod 26 = 19 → T<br>• L(11): (19×11+7) mod 26 = 216 mod 26 = 8 → I<br>• O(14): (19×14+7) mod 26 = 273 mod 26 = 13 → N<br>• K(10): (19×10+7) mod 26 = 197 mod 26 = 15 → P<br>⇒ Bản mã: <b>TINP</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 62)", "pdfWarning": null}, {"id": "Q092", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“rule”</b> và khóa <b>k = (11, 9)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["OVAB", "FMRS", "PWBC", "PVAB"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 9) mod 26</code>.<br>• R(17): (11×17+9) mod 26 = 196 mod 26 = 14 → O<br>• U(20): (11×20+9) mod 26 = 229 mod 26 = 21 → V<br>• L(11): (11×11+9) mod 26 = 130 mod 26 = 0 → A<br>• E(4): (11×4+9) mod 26 = 53 mod 26 = 1 → B<br>⇒ Bản mã: <b>OVAB</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 63)", "pdfWarning": null}, {"id": "Q093", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“atum”</b> và khóa <b>k = (19, 3)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["DATX", "AXQU", "EBUY", "EATX"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (19x + 3) mod 26</code>.<br>• A(0): (19×0+3) mod 26 = 3 mod 26 = 3 → D<br>• T(19): (19×19+3) mod 26 = 364 mod 26 = 0 → A<br>• U(20): (19×20+3) mod 26 = 383 mod 26 = 19 → T<br>• M(12): (19×12+3) mod 26 = 231 mod 26 = 23 → X<br>⇒ Bản mã: <b>DATX</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 64)", "pdfWarning": null}, {"id": "Q094", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“cell”</b> và khóa <b>k = (17, 3)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["LTII", "IQFF", "MUJJ", "MTII"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (17x + 3) mod 26</code>.<br>• C(2): (17×2+3) mod 26 = 37 mod 26 = 11 → L<br>• E(4): (17×4+3) mod 26 = 71 mod 26 = 19 → T<br>• L(11): (17×11+3) mod 26 = 190 mod 26 = 8 → I<br>• L(11): (17×11+3) mod 26 = 190 mod 26 = 8 → I<br>⇒ Bản mã: <b>LTII</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 65)", "pdfWarning": null}, {"id": "Q095", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“durk”</b> và khóa <b>k = (11, 9)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["QVOP", "HMFG", "RWPQ", "RVOP"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 9) mod 26</code>.<br>• D(3): (11×3+9) mod 26 = 42 mod 26 = 16 → Q<br>• U(20): (11×20+9) mod 26 = 229 mod 26 = 21 → V<br>• R(17): (11×17+9) mod 26 = 196 mod 26 = 14 → O<br>• K(10): (11×10+9) mod 26 = 119 mod 26 = 15 → P<br>⇒ Bản mã: <b>QVOP</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 66)", "pdfWarning": null}, {"id": "Q096", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“baby”</b> và khóa <b>k = (7, 11)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["SLSX", "HAHM", "TMTY", "TLSX"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (7x + 11) mod 26</code>.<br>• B(1): (7×1+11) mod 26 = 18 mod 26 = 18 → S<br>• A(0): (7×0+11) mod 26 = 11 mod 26 = 11 → L<br>• B(1): (7×1+11) mod 26 = 18 mod 26 = 18 → S<br>• Y(24): (7×24+11) mod 26 = 179 mod 26 = 23 → X<br>⇒ Bản mã: <b>SLSX</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 67)", "pdfWarning": null}, {"id": "Q097", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“home”</b> và khóa <b>k = (3, 19)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["OJDF", "VQKM", "PKEG", "PJDF"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (3x + 19) mod 26</code>.<br>• H(7): (3×7+19) mod 26 = 40 mod 26 = 14 → O<br>• O(14): (3×14+19) mod 26 = 61 mod 26 = 9 → J<br>• M(12): (3×12+19) mod 26 = 55 mod 26 = 3 → D<br>• E(4): (3×4+19) mod 26 = 31 mod 26 = 5 → F<br>⇒ Bản mã: <b>OJDF</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 68)", "pdfWarning": null}, {"id": "Q098", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“wint”</b> và khóa <b>k = (7, 11)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["JPYO", "YEND", "KQZP", "KPYO"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (7x + 11) mod 26</code>.<br>• W(22): (7×22+11) mod 26 = 165 mod 26 = 9 → J<br>• I(8): (7×8+11) mod 26 = 67 mod 26 = 15 → P<br>• N(13): (7×13+11) mod 26 = 102 mod 26 = 24 → Y<br>• T(19): (7×19+11) mod 26 = 144 mod 26 = 14 → O<br>⇒ Bản mã: <b>JPYO</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 69)", "pdfWarning": null}, {"id": "Q099", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“jump”</b> và khóa <b>k = (5, 11)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["EHTI", "TWIX", "FIUJ", "FHTI"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (5x + 11) mod 26</code>.<br>• J(9): (5×9+11) mod 26 = 56 mod 26 = 4 → E<br>• U(20): (5×20+11) mod 26 = 111 mod 26 = 7 → H<br>• M(12): (5×12+11) mod 26 = 71 mod 26 = 19 → T<br>• P(15): (5×15+11) mod 26 = 86 mod 26 = 8 → I<br>⇒ Bản mã: <b>EHTI</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 70)", "pdfWarning": null}, {"id": "Q100", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“viet”</b> và khóa <b>k = (7, 13)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["ERPQ", "RECD", "FSQR", "FRPQ"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (7x + 13) mod 26</code>.<br>• V(21): (7×21+13) mod 26 = 160 mod 26 = 4 → E<br>• I(8): (7×8+13) mod 26 = 69 mod 26 = 17 → R<br>• E(4): (7×4+13) mod 26 = 41 mod 26 = 15 → P<br>• T(19): (7×19+13) mod 26 = 146 mod 26 = 16 → Q<br>⇒ Bản mã: <b>ERPQ</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 71)", "pdfWarning": null}, {"id": "Q101", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“good”</b> và khóa <b>k = (11, 9)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["XHHQ", "OYYH", "YIIR", "YHHQ"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 9) mod 26</code>.<br>• G(6): (11×6+9) mod 26 = 75 mod 26 = 23 → X<br>• O(14): (11×14+9) mod 26 = 163 mod 26 = 7 → H<br>• O(14): (11×14+9) mod 26 = 163 mod 26 = 7 → H<br>• D(3): (11×3+9) mod 26 = 42 mod 26 = 16 → Q<br>⇒ Bản mã: <b>XHHQ</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 72)", "pdfWarning": null}, {"id": "Q102", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“mony”</b> và khóa <b>k = (5, 11)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["TDYB", "ISNQ", "UEZC", "UDYB"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (5x + 11) mod 26</code>.<br>• M(12): (5×12+11) mod 26 = 71 mod 26 = 19 → T<br>• O(14): (5×14+11) mod 26 = 81 mod 26 = 3 → D<br>• N(13): (5×13+11) mod 26 = 76 mod 26 = 24 → Y<br>• Y(24): (5×24+11) mod 26 = 131 mod 26 = 1 → B<br>⇒ Bản mã: <b>TDYB</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 73)", "pdfWarning": null}, {"id": "Q103", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“qery”</b> và khóa <b>k = (11, 9)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["DBON", "USFE", "ECPO", "EBON"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 9) mod 26</code>.<br>• Q(16): (11×16+9) mod 26 = 185 mod 26 = 3 → D<br>• E(4): (11×4+9) mod 26 = 53 mod 26 = 1 → B<br>• R(17): (11×17+9) mod 26 = 196 mod 26 = 14 → O<br>• Y(24): (11×24+9) mod 26 = 273 mod 26 = 13 → N<br>⇒ Bản mã: <b>DBON</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 74)", "pdfWarning": null}, {"id": "Q104", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“mini”</b> và khóa <b>k = (19, 5)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["ZBSB", "UWNW", "ACTC", "ABSB"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (19x + 5) mod 26</code>.<br>• M(12): (19×12+5) mod 26 = 233 mod 26 = 25 → Z<br>• I(8): (19×8+5) mod 26 = 157 mod 26 = 1 → B<br>• N(13): (19×13+5) mod 26 = 252 mod 26 = 18 → S<br>• I(8): (19×8+5) mod 26 = 157 mod 26 = 1 → B<br>⇒ Bản mã: <b>ZBSB</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 75)", "pdfWarning": null}, {"id": "Q105", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“bye”</b> và khóa <b>k = (11, 9)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["UNB", "LES", "VOC", "VNB"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 9) mod 26</code>.<br>• B(1): (11×1+9) mod 26 = 20 mod 26 = 20 → U<br>• Y(24): (11×24+9) mod 26 = 273 mod 26 = 13 → N<br>• E(4): (11×4+9) mod 26 = 53 mod 26 = 1 → B<br>⇒ Bản mã: <b>UNB</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 76)", "pdfWarning": null}, {"id": "Q106", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“black”</b> và khóa <b>k = (11, 7)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["SYHDN", "LRAWG", "TZIEO", "TYHDN"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (11x + 7) mod 26</code>.<br>• B(1): (11×1+7) mod 26 = 18 mod 26 = 18 → S<br>• L(11): (11×11+7) mod 26 = 128 mod 26 = 24 → Y<br>• A(0): (11×0+7) mod 26 = 7 mod 26 = 7 → H<br>• C(2): (11×2+7) mod 26 = 29 mod 26 = 3 → D<br>• K(10): (11×10+7) mod 26 = 117 mod 26 = 13 → N<br>⇒ Bản mã: <b>SYHDN</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 77)", "pdfWarning": null}, {"id": "Q107", "kind": "calc", "category": "calc_affine", "categoryLabel": "Tính toán: Mã Affine", "questionHtml": "Cho bản rõ <b>“beg”</b> và khóa <b>k = (23, 5)</b>. Khi mã hóa theo hệ mã Affine, ta thu được bản mã nào?", "options": ["CTN", "XOI", "DUO", "DTN"], "correctIndex": 0, "explanationHtml": "Công thức mã hóa Affine: <code>y = (23x + 5) mod 26</code>.<br>• B(1): (23×1+5) mod 26 = 28 mod 26 = 2 → C<br>• E(4): (23×4+5) mod 26 = 97 mod 26 = 19 → T<br>• G(6): (23×6+5) mod 26 = 143 mod 26 = 13 → N<br>⇒ Bản mã: <b>CTN</b>.", "source": "baitapbosungca_ma_Affine_hash_2627.docx (Câu 78)", "pdfWarning": null}, {"id": "Q108", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản rõ <b>“viet”</b> và khóa <b>k = “USE”</b>. Khi mã hóa theo hệ mã Vigenère, ta thu được bản mã nào?", "options": ["PAIN", "BQAZ", "QAIN", "PBIN"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>USE</b> thành <b>USEU</b>, áp dụng <code>y<sub>i</sub> = (x<sub>i</sub> + k<sub>i</sub>) mod 26</code>:<br>• V(21) + U(20) = 41 ≡ 15 (P)<br>• I(8) + S(18) = 26 ≡ 0 (A)<br>• E(4) + E(4) = 8 ≡ 8 (I)<br>• T(19) + U(20) = 39 ≡ 13 (N)<br>⇒ Bản mã: <b>PAIN</b>.", "source": "Vigener & Hill (Câu 5); Bổ sung (Câu 11); Quizit PDF (tr.2, 4)", "pdfWarning": null}, {"id": "Q109", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản rõ <b>“hoa”</b> và khóa <b>k = “BYE”</b>. Khi mã hóa theo hệ mã Vigenère, ta thu được bản mã nào?", "options": ["IME", "GQW", "JME", "INE"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>BYE</b> thành <b>BYE</b>, áp dụng <code>y<sub>i</sub> = (x<sub>i</sub> + k<sub>i</sub>) mod 26</code>:<br>• H(7) + B(1) = 8 ≡ 8 (I)<br>• O(14) + Y(24) = 38 ≡ 12 (M)<br>• A(0) + E(4) = 4 ≡ 4 (E)<br>⇒ Bản mã: <b>IME</b>.", "source": "Vigener & Hill (Câu 6); Bổ sung (Câu 12); Quizit PDF (tr.3, 4)", "pdfWarning": null}, {"id": "Q110", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản rõ <b>“sach”</b> và khóa <b>k = “READ”</b>. Khi mã hóa theo hệ mã Vigenère, ta thu được bản mã nào?", "options": ["JECK", "BWCE", "KECK", "JFCK"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>READ</b> thành <b>READ</b>, áp dụng <code>y<sub>i</sub> = (x<sub>i</sub> + k<sub>i</sub>) mod 26</code>:<br>• S(18) + R(17) = 35 ≡ 9 (J)<br>• A(0) + E(4) = 4 ≡ 4 (E)<br>• C(2) + A(0) = 2 ≡ 2 (C)<br>• H(7) + D(3) = 10 ≡ 10 (K)<br>⇒ Bản mã: <b>JECK</b>.", "source": "Vigener & Hill (Câu 7); Bổ sung (Câu 13); Quizit PDF (tr.3, 4–5)", "pdfWarning": null}, {"id": "Q111", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản rõ <b>“hill”</b> và khóa <b>k = “LEO”</b>. Khi mã hóa theo hệ mã Vigenère, ta thu được bản mã nào?", "options": ["SMZW", "WEXA", "TMZW", "SNZW"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>LEO</b> thành <b>LEOL</b>, áp dụng <code>y<sub>i</sub> = (x<sub>i</sub> + k<sub>i</sub>) mod 26</code>:<br>• H(7) + L(11) = 18 ≡ 18 (S)<br>• I(8) + E(4) = 12 ≡ 12 (M)<br>• L(11) + O(14) = 25 ≡ 25 (Z)<br>• L(11) + L(11) = 22 ≡ 22 (W)<br>⇒ Bản mã: <b>SMZW</b>.", "source": "Vigener & Hill (Câu 8); Bổ sung (Câu 14)", "pdfWarning": null}, {"id": "Q112", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản rõ <b>“nhai”</b> và khóa <b>k = “HOA”</b>. Khi mã hóa theo hệ mã Vigenère, ta thu được bản mã nào?", "options": ["UVAP", "GTAB", "VVAP", "UWAP"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>HOA</b> thành <b>HOAH</b>, áp dụng <code>y<sub>i</sub> = (x<sub>i</sub> + k<sub>i</sub>) mod 26</code>:<br>• N(13) + H(7) = 20 ≡ 20 (U)<br>• H(7) + O(14) = 21 ≡ 21 (V)<br>• A(0) + A(0) = 0 ≡ 0 (A)<br>• I(8) + H(7) = 15 ≡ 15 (P)<br>⇒ Bản mã: <b>UVAP</b>.", "source": "Vigener & Hill (Câu 9); Bổ sung (Câu 15); Quizit PDF (tr.5)", "pdfWarning": null}, {"id": "Q113", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản rõ <b>“SANFOUNDRY”</b> và khóa <b>k = “HELLO”</b>. Khi mã hóa theo hệ mã Vigenère, ta thu được bản mã nào?", "options": ["ZEYQCBROCM", "LWCUANJSGK", "AEYQCCROCM", "ZFYQCBSOCM"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>HELLO</b> thành <b>HELLOHELLO</b>, áp dụng <code>y<sub>i</sub> = (x<sub>i</sub> + k<sub>i</sub>) mod 26</code>:<br>• S(18) + H(7) = 25 ≡ 25 (Z)<br>• A(0) + E(4) = 4 ≡ 4 (E)<br>• N(13) + L(11) = 24 ≡ 24 (Y)<br>• F(5) + L(11) = 16 ≡ 16 (Q)<br>• O(14) + O(14) = 28 ≡ 2 (C)<br>• U(20) + H(7) = 27 ≡ 1 (B)<br>• N(13) + E(4) = 17 ≡ 17 (R)<br>• D(3) + L(11) = 14 ≡ 14 (O)<br>• R(17) + L(11) = 28 ≡ 2 (C)<br>• Y(24) + O(14) = 38 ≡ 12 (M)<br>⇒ Bản mã: <b>ZEYQCBROCM</b>.", "source": "Quizit PDF (tr.34)", "pdfWarning": null}, {"id": "Q114", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản mã <b>“ICVM”</b> và khóa <b>k = “GO”</b>. Khi giải mã theo hệ mã Vigenère, ta thu được bản rõ nào?", "options": ["COPY", "OQBA", "DOPY", "CPPY"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>GO</b> thành <b>GOGO</b>, áp dụng <code>x<sub>i</sub> = (y<sub>i</sub> − k<sub>i</sub>) mod 26</code>:<br>• I(8) - G(6) = 2 ≡ 2 (C)<br>• C(2) - O(14) = -12 ≡ 14 (O)<br>• V(21) - G(6) = 15 ≡ 15 (P)<br>• M(12) - O(14) = -2 ≡ 24 (Y)<br>⇒ Bản rõ: <b>COPY</b>.", "source": "Vigener & Hill (Câu 1, 10); Bổ sung (Câu 16); Quizit PDF (tr.5)", "pdfWarning": null}, {"id": "Q115", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản mã <b>“RXVA”</b> và khóa <b>k = “KP”</b>. Khi giải mã theo hệ mã Vigenère, ta thu được bản rõ nào?", "options": ["HILL", "BMFP", "IILL", "HJLL"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>KP</b> thành <b>KPKP</b>, áp dụng <code>x<sub>i</sub> = (y<sub>i</sub> − k<sub>i</sub>) mod 26</code>:<br>• R(17) - K(10) = 7 ≡ 7 (H)<br>• X(23) - P(15) = 8 ≡ 8 (I)<br>• V(21) - K(10) = 11 ≡ 11 (L)<br>• A(0) - P(15) = -15 ≡ 11 (L)<br>⇒ Bản rõ: <b>HILL</b>.", "source": "Vigener & Hill (Câu 3, 11); Bổ sung (Câu 17); Quizit PDF (tr.5)", "pdfWarning": null}, {"id": "Q116", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản mã <b>“JZOP”</b> và khóa <b>k = “CL”</b>. Khi giải mã theo hệ mã Vigenère, ta thu được bản rõ nào?", "options": ["HOME", "LKQA", "IOME", "HPME"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>CL</b> thành <b>CLCL</b>, áp dụng <code>x<sub>i</sub> = (y<sub>i</sub> − k<sub>i</sub>) mod 26</code>:<br>• J(9) - C(2) = 7 ≡ 7 (H)<br>• Z(25) - L(11) = 14 ≡ 14 (O)<br>• O(14) - C(2) = 12 ≡ 12 (M)<br>• P(15) - L(11) = 4 ≡ 4 (E)<br>⇒ Bản rõ: <b>HOME</b>.", "source": "Vigener & Hill (Câu 12); Bổ sung (Câu 18); Quizit PDF (tr.6)", "pdfWarning": null}, {"id": "Q117", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản mã <b>“PMGQ”</b> và khóa <b>k = “AM”</b>. Khi giải mã theo hệ mã Vigenère, ta thu được bản rõ nào?", "options": ["PAGE", "PYGC", "QAGE", "PBGE"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>AM</b> thành <b>AMAM</b>, áp dụng <code>x<sub>i</sub> = (y<sub>i</sub> − k<sub>i</sub>) mod 26</code>:<br>• P(15) - A(0) = 15 ≡ 15 (P)<br>• M(12) - M(12) = 0 ≡ 0 (A)<br>• G(6) - A(0) = 6 ≡ 6 (G)<br>• Q(16) - M(12) = 4 ≡ 4 (E)<br>⇒ Bản rõ: <b>PAGE</b>.", "source": "Vigener & Hill (Câu 2, 13); Bổ sung (Câu 19); Quizit PDF (tr.6)", "pdfWarning": null}, {"id": "Q118", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản mã <b>“AGTA”</b> và khóa <b>k = “AM”</b>. Khi giải mã theo hệ mã Vigenère, ta thu được bản rõ nào?", "options": ["AUTO", "ASTM", "BUTO", "AVTO"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>AM</b> thành <b>AMAM</b>, áp dụng <code>x<sub>i</sub> = (y<sub>i</sub> − k<sub>i</sub>) mod 26</code>:<br>• A(0) - A(0) = 0 ≡ 0 (A)<br>• G(6) - M(12) = -6 ≡ 20 (U)<br>• T(19) - A(0) = 19 ≡ 19 (T)<br>• A(0) - M(12) = -12 ≡ 14 (O)<br>⇒ Bản rõ: <b>AUTO</b>.", "source": "Vigener & Hill (Câu 14); Bổ sung (Câu 20)", "pdfWarning": null}, {"id": "Q119", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản mã <b>“OEUH”</b> và khóa <b>k = “HE”</b>. Khi giải mã theo hệ mã Vigenère, ta thu được bản rõ nào?", "options": ["HAND", "VIBL", "IAND", "HBND"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>HE</b> thành <b>HEHE</b>, áp dụng <code>x<sub>i</sub> = (y<sub>i</sub> − k<sub>i</sub>) mod 26</code>:<br>• O(14) - H(7) = 7 ≡ 7 (H)<br>• E(4) - E(4) = 0 ≡ 0 (A)<br>• U(20) - H(7) = 13 ≡ 13 (N)<br>• H(7) - E(4) = 3 ≡ 3 (D)<br>⇒ Bản rõ: <b>HAND</b>.", "source": "Vigener & Hill (Câu 15); Bổ sung (Câu 21); Quizit PDF (tr.6)", "pdfWarning": null}, {"id": "Q120", "kind": "calc", "category": "calc_vigenere", "categoryLabel": "Tính toán: Mã Vigenère", "questionHtml": "Cho bản mã <b>“PROTO”</b> và khóa <b>k = “HELLO”</b>. Khi giải mã theo hệ mã Vigenère, ta thu được bản rõ nào?", "options": ["INDIA", "WVZEC", "JNDIA", "IODIA"], "correctIndex": 0, "explanationHtml": "Lặp khóa <b>HELLO</b> thành <b>HELLO</b>, áp dụng <code>x<sub>i</sub> = (y<sub>i</sub> − k<sub>i</sub>) mod 26</code>:<br>• P(15) - H(7) = 8 ≡ 8 (I)<br>• R(17) - E(4) = 13 ≡ 13 (N)<br>• O(14) - L(11) = 3 ≡ 3 (D)<br>• T(19) - L(11) = 8 ≡ 8 (I)<br>• O(14) - O(14) = 0 ≡ 0 (A)<br>⇒ Bản rõ: <b>INDIA</b>.", "source": "Quizit PDF (tr.33)", "pdfWarning": null}, {"id": "Q121", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản mã <b>“SW”</b> và khóa Hill <span class=\"mat mat-2\"><span>7</span><span>2</span><span>3</span><span>3</span></span> (quy ước hàm mã <i>y = Kx</i>). Khi giải mã theo hệ mã Hill ta thu được bản rõ nào?", "options": ["SY", "UU", "TY", "SZ"], "correctIndex": 0, "explanationHtml": "1. <code>det(K) = 7×3 − 2×3 = 15 ≡ 15 (mod 26)</code> ⇒ <code>(det K)<sup>−1</sup> = 7</code>.<br>2. Ma trận nghịch đảo: <code>K<sup>−1</sup> =</code> <span class=\"mat mat-2\"><span>21</span><span>12</span><span>5</span><span>23</span></span>.<br>3. Nhân <code>x = K<sup>−1</sup>y mod 26</code> với <code>y = (18, 22)<sup>T</sup></code>:<br>• x<sub>1</sub> = 642 mod 26 = 18 (S); x<sub>2</sub> = 596 mod 26 = 24 (Y).<br>⇒ Bản rõ: <b>SY</b> <i>(lưu ý: nếu dùng quy ước vectơ hàng y = xK sẽ ra UU)</i>.", "source": "Vigener & Hill (Bài 16)", "pdfWarning": null}, {"id": "Q122", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản mã <b>“EC”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>3</span><span>7</span><span>3</span></span> (quy ước hàm mã <i>y = Kx</i>). Khi giải mã theo hệ mã Hill ta thu được bản rõ nào?", "options": ["CW", "IK", "DW", "CX"], "correctIndex": 0, "explanationHtml": "1. <code>det(K) = 8×3 − 3×7 = 3 ≡ 3 (mod 26)</code> ⇒ <code>(det K)<sup>−1</sup> = 9</code>.<br>2. Ma trận nghịch đảo: <code>K<sup>−1</sup> =</code> <span class=\"mat mat-2\"><span>1</span><span>25</span><span>15</span><span>20</span></span>.<br>3. Nhân <code>x = K<sup>−1</sup>y mod 26</code> với <code>y = (4, 2)<sup>T</sup></code>:<br>• x<sub>1</sub> = 54 mod 26 = 2 (C); x<sub>2</sub> = 100 mod 26 = 22 (W).<br>⇒ Bản rõ: <b>CW</b> <i>(lưu ý: nếu dùng quy ước vectơ hàng y = xK sẽ ra IK)</i>.", "source": "Vigener & Hill (Bài 17)", "pdfWarning": null}, {"id": "Q123", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ha”</b> và khóa Hill <span class=\"mat mat-2\"><span>11</span><span>8</span><span>3</span><span>7</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["ZV", "ZE", "AV", "ZW"], "correctIndex": 0, "explanationHtml": "Đổi <b>ha</b> → <code>x = (7, 0)<sup>T</sup></code>.<br>• y<sub>1</sub> = (11×7 + 8×0) mod 26 = 77 mod 26 = 25 → <b>Z</b><br>• y<sub>2</sub> = (3×7 + 7×0) mod 26 = 21 mod 26 = 21 → <b>V</b><br>⇒ Bản mã: <b>ZV</b>.", "source": "Vigener & Hill (18); Bổ sung (22); Quizit PDF (tr.7 - ghi nhầm 'hi')", "pdfWarning": "Quizit PDF (tr.7) chép nhầm bản rõ thành 'hi' (trong .docx gốc Câu 22 là 'ha' với khóa [[11,8],[3,7]] → ZV)."}, {"id": "Q124", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“bu”</b> và khóa Hill <span class=\"mat mat-2\"><span>7</span><span>9</span><span>2</span><span>3</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["FK", "VR", "GK", "FL"], "correctIndex": 0, "explanationHtml": "Đổi <b>bu</b> → <code>x = (1, 20)<sup>T</sup></code>.<br>• y<sub>1</sub> = (7×1 + 9×20) mod 26 = 187 mod 26 = 5 → <b>F</b><br>• y<sub>2</sub> = (2×1 + 3×20) mod 26 = 62 mod 26 = 10 → <b>K</b><br>⇒ Bản mã: <b>FK</b>.", "source": "Vigener & Hill (19); Bổ sung (23); Quizit PDF (tr.7)", "pdfWarning": null}, {"id": "Q125", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“so”</b> và khóa Hill <span class=\"mat mat-2\"><span>7</span><span>2</span><span>3</span><span>3</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["YS", "MA", "ZS", "YT"], "correctIndex": 0, "explanationHtml": "Đổi <b>so</b> → <code>x = (18, 14)<sup>T</sup></code>.<br>• y<sub>1</sub> = (7×18 + 2×14) mod 26 = 154 mod 26 = 24 → <b>Y</b><br>• y<sub>2</sub> = (3×18 + 3×14) mod 26 = 96 mod 26 = 18 → <b>S</b><br>⇒ Bản mã: <b>YS</b>.", "source": "Vigener & Hill (20); Bổ sung (24); Quizit PDF (tr.8 - ghi 'sô')", "pdfWarning": null}, {"id": "Q126", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ve”</b> và khóa Hill <span class=\"mat mat-2\"><span>7</span><span>1</span><span>2</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["VU", "ZZ", "WU", "VV"], "correctIndex": 0, "explanationHtml": "Đổi <b>ve</b> → <code>x = (21, 4)<sup>T</sup></code>.<br>• y<sub>1</sub> = (7×21 + 1×4) mod 26 = 151 mod 26 = 21 → <b>V</b><br>• y<sub>2</sub> = (2×21 + 1×4) mod 26 = 46 mod 26 = 20 → <b>U</b><br>⇒ Bản mã: <b>VU</b>.", "source": "Vigener & Hill (21); Bổ sung (25); Quizit PDF (tr.8)", "pdfWarning": null}, {"id": "Q127", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ry”</b> và khóa Hill <span class=\"mat mat-2\"><span>7</span><span>1</span><span>2</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["NG", "LP", "OG", "NH"], "correctIndex": 0, "explanationHtml": "Đổi <b>ry</b> → <code>x = (17, 24)<sup>T</sup></code>.<br>• y<sub>1</sub> = (7×17 + 1×24) mod 26 = 143 mod 26 = 13 → <b>N</b><br>• y<sub>2</sub> = (2×17 + 1×24) mod 26 = 58 mod 26 = 6 → <b>G</b><br>⇒ Bản mã: <b>NG</b>.", "source": "Vigener & Hill (22); Bổ sung (26); Quizit PDF (tr.8)", "pdfWarning": null}, {"id": "Q128", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“le”</b> và khóa Hill <span class=\"mat mat-2\"><span>6</span><span>5</span><span>1</span><span>2</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["IT", "SL", "JT", "IU"], "correctIndex": 0, "explanationHtml": "Đổi <b>le</b> → <code>x = (11, 4)<sup>T</sup></code>.<br>• y<sub>1</sub> = (6×11 + 5×4) mod 26 = 86 mod 26 = 8 → <b>I</b><br>• y<sub>2</sub> = (1×11 + 2×4) mod 26 = 19 mod 26 = 19 → <b>T</b><br>⇒ Bản mã: <b>IT</b>.", "source": "Vigener & Hill (23); Bổ sung (27)", "pdfWarning": null}, {"id": "Q129", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“la”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>11</span><span>1</span><span>2</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["KL", "KR", "LL", "KM"], "correctIndex": 0, "explanationHtml": "Đổi <b>la</b> → <code>x = (11, 0)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×11 + 11×0) mod 26 = 88 mod 26 = 10 → <b>K</b><br>• y<sub>2</sub> = (1×11 + 2×0) mod 26 = 11 mod 26 = 11 → <b>L</b><br>⇒ Bản mã: <b>KL</b>.", "source": "Vigener & Hill (24); Bổ sung (28); Quizit PDF (tr.9)", "pdfWarning": null}, {"id": "Q130", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“qt”</b> và khóa Hill <span class=\"mat mat-2\"><span>3</span><span>2</span><span>8</span><span>7</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["IB", "SJ", "JB", "IC"], "correctIndex": 0, "explanationHtml": "Đổi <b>qt</b> → <code>x = (16, 19)<sup>T</sup></code>.<br>• y<sub>1</sub> = (3×16 + 2×19) mod 26 = 86 mod 26 = 8 → <b>I</b><br>• y<sub>2</sub> = (8×16 + 7×19) mod 26 = 261 mod 26 = 1 → <b>B</b><br>⇒ Bản mã: <b>IB</b>.", "source": "Vigener & Hill (25); Bổ sung (29); Quizit PDF (tr.9)", "pdfWarning": null}, {"id": "Q131", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“hy”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>1</span><span>11</span><span>2</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["CV", "ID", "DV", "CW"], "correctIndex": 0, "explanationHtml": "Đổi <b>hy</b> → <code>x = (7, 24)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×7 + 1×24) mod 26 = 80 mod 26 = 2 → <b>C</b><br>• y<sub>2</sub> = (11×7 + 2×24) mod 26 = 125 mod 26 = 21 → <b>V</b><br>⇒ Bản mã: <b>CV</b>.", "source": "Vigener & Hill (26); Bổ sung (30); Quizit PDF (tr.10)", "pdfWarning": null}, {"id": "Q132", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ka”</b> và khóa Hill <span class=\"mat mat-2\"><span>9</span><span>7</span><span>3</span><span>4</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["ME", "MS", "NE", "MF"], "correctIndex": 0, "explanationHtml": "Đổi <b>ka</b> → <code>x = (10, 0)<sup>T</sup></code>.<br>• y<sub>1</sub> = (9×10 + 7×0) mod 26 = 90 mod 26 = 12 → <b>M</b><br>• y<sub>2</sub> = (3×10 + 4×0) mod 26 = 30 mod 26 = 4 → <b>E</b><br>⇒ Bản mã: <b>ME</b>.", "source": "Vigener & Hill (27); Bổ sung (31); Quizit PDF (tr.10, 11)", "pdfWarning": null}, {"id": "Q133", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“hi”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>1</span><span>5</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["MR", "SP", "NR", "MS"], "correctIndex": 0, "explanationHtml": "Đổi <b>hi</b> → <code>x = (7, 8)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×7 + 1×8) mod 26 = 64 mod 26 = 12 → <b>M</b><br>• y<sub>2</sub> = (5×7 + 1×8) mod 26 = 43 mod 26 = 17 → <b>R</b><br>⇒ Bản mã: <b>MR</b>.", "source": "Vigener & Hill (28); Bổ sung (32)", "pdfWarning": null}, {"id": "Q134", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“gx”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>3</span><span>5</span><span>3</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["NV", "HJ", "OV", "NW"], "correctIndex": 0, "explanationHtml": "Đổi <b>gx</b> → <code>x = (6, 23)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×6 + 3×23) mod 26 = 117 mod 26 = 13 → <b>N</b><br>• y<sub>2</sub> = (5×6 + 3×23) mod 26 = 99 mod 26 = 21 → <b>V</b><br>⇒ Bản mã: <b>NV</b>.", "source": "Vigener & Hill (29); Bổ sung (33); Quizit PDF (tr.12)", "pdfWarning": null}, {"id": "Q135", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“hp”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>5</span><span>3</span><span>4</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["BD", "XR", "CD", "BE"], "correctIndex": 0, "explanationHtml": "Đổi <b>hp</b> → <code>x = (7, 15)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×7 + 5×15) mod 26 = 131 mod 26 = 1 → <b>B</b><br>• y<sub>2</sub> = (3×7 + 4×15) mod 26 = 81 mod 26 = 3 → <b>D</b><br>⇒ Bản mã: <b>BD</b>.", "source": "Vigener & Hill (30); Bổ sung (34); Quizit PDF (tr.13)", "pdfWarning": null}, {"id": "Q136", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“le”</b> và khóa Hill <span class=\"mat mat-2\"><span>7</span><span>1</span><span>2</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["DA", "HP", "EA", "DB"], "correctIndex": 0, "explanationHtml": "Đổi <b>le</b> → <code>x = (11, 4)<sup>T</sup></code>.<br>• y<sub>1</sub> = (7×11 + 1×4) mod 26 = 81 mod 26 = 3 → <b>D</b><br>• y<sub>2</sub> = (2×11 + 1×4) mod 26 = 26 mod 26 = 0 → <b>A</b><br>⇒ Bản mã: <b>DA</b>.", "source": "Vigener & Hill (31); Bổ sung (35); Quizit PDF (tr.13)", "pdfWarning": null}, {"id": "Q137", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“jo”</b> và khóa Hill <span class=\"mat mat-2\"><span>9</span><span>3</span><span>5</span><span>2</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["TV", "VD", "UV", "TW"], "correctIndex": 0, "explanationHtml": "Đổi <b>jo</b> → <code>x = (9, 14)<sup>T</sup></code>.<br>• y<sub>1</sub> = (9×9 + 3×14) mod 26 = 123 mod 26 = 19 → <b>T</b><br>• y<sub>2</sub> = (5×9 + 2×14) mod 26 = 73 mod 26 = 21 → <b>V</b><br>⇒ Bản mã: <b>TV</b>.", "source": "Vigener & Hill (Câu 31); Bổ sung (36); Quizit PDF (tr.13)", "pdfWarning": null}, {"id": "Q138", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ga”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>5</span><span>3</span><span>3</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["WS", "WE", "XS", "WT"], "correctIndex": 0, "explanationHtml": "Đổi <b>ga</b> → <code>x = (6, 0)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×6 + 5×0) mod 26 = 48 mod 26 = 22 → <b>W</b><br>• y<sub>2</sub> = (3×6 + 3×0) mod 26 = 18 mod 26 = 18 → <b>S</b><br>⇒ Bản mã: <b>WS</b>.", "source": "Vigener & Hill (Câu 32); Bổ sung (37); Quizit PDF (tr.13–14)", "pdfWarning": null}, {"id": "Q139", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ju”</b> và khóa Hill <span class=\"mat mat-2\"><span>9</span><span>3</span><span>2</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["LM", "RV", "MM", "LN"], "correctIndex": 0, "explanationHtml": "Đổi <b>ju</b> → <code>x = (9, 20)<sup>T</sup></code>.<br>• y<sub>1</sub> = (9×9 + 3×20) mod 26 = 141 mod 26 = 11 → <b>L</b><br>• y<sub>2</sub> = (2×9 + 1×20) mod 26 = 38 mod 26 = 12 → <b>M</b><br>⇒ Bản mã: <b>LM</b>.", "source": "Vigener & Hill (Câu 33); Bổ sung (38); Quizit PDF (tr.15)", "pdfWarning": null}, {"id": "Q140", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“na”</b> và khóa Hill <span class=\"mat mat-2\"><span>11</span><span>2</span><span>3</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["NN", "NA", "ON", "NO"], "correctIndex": 0, "explanationHtml": "Đổi <b>na</b> → <code>x = (13, 0)<sup>T</sup></code>.<br>• y<sub>1</sub> = (11×13 + 2×0) mod 26 = 143 mod 26 = 13 → <b>N</b><br>• y<sub>2</sub> = (3×13 + 1×0) mod 26 = 39 mod 26 = 13 → <b>N</b><br>⇒ Bản mã: <b>NN</b>.", "source": "Vigener & Hill (Câu 34); Bổ sung (39); Quizit PDF (tr.15)", "pdfWarning": null}, {"id": "Q141", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“fi”</b> và khóa Hill <span class=\"mat mat-2\"><span>10</span><span>1</span><span>3</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["GX", "WN", "HX", "GY"], "correctIndex": 0, "explanationHtml": "Đổi <b>fi</b> → <code>x = (5, 8)<sup>T</sup></code>.<br>• y<sub>1</sub> = (10×5 + 1×8) mod 26 = 58 mod 26 = 6 → <b>G</b><br>• y<sub>2</sub> = (3×5 + 1×8) mod 26 = 23 mod 26 = 23 → <b>X</b><br>⇒ Bản mã: <b>GX</b>.", "source": "Vigener & Hill (Câu 35); Bổ sung (40); Quizit PDF (tr.15)", "pdfWarning": null}, {"id": "Q142", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“hd”</b> và khóa Hill <span class=\"mat mat-2\"><span>2</span><span>3</span><span>3</span><span>9</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["XW", "YW", "XX", "WW"], "correctIndex": 0, "explanationHtml": "Đổi <b>hd</b> → <code>x = (7, 3)<sup>T</sup></code>.<br>• y<sub>1</sub> = (2×7 + 3×3) mod 26 = 23 mod 26 = 23 → <b>X</b><br>• y<sub>2</sub> = (3×7 + 9×3) mod 26 = 48 mod 26 = 22 → <b>W</b><br>⇒ Bản mã: <b>XW</b>.", "source": "Vigener & Hill (Câu 36); Bổ sung (41); Quizit PDF (tr.16)", "pdfWarning": null}, {"id": "Q143", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ky”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>3</span><span>1</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["WI", "MI", "AC", "XI"], "correctIndex": 0, "explanationHtml": "Đổi <b>ky</b> → <code>x = (10, 24)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×10 + 3×24) mod 26 = 152 mod 26 = 22 → <b>W</b><br>• y<sub>2</sub> = (1×10 + 1×24) mod 26 = 34 mod 26 = 8 → <b>I</b><br>⇒ Bản mã: <b>WI</b>.", "source": "Vigener & Hill (Câu 37); Bổ sung (42); Luyện 26/09 (42); Quizit PDF (tr.16 - ghi nhầm MI)", "pdfWarning": "Quizit PDF (tr.16) ghi nhầm là MI; tính chính xác 152 mod 26 = 22 (W) ⇒ WI."}, {"id": "Q144", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ie”</b> và khóa Hill <span class=\"mat mat-2\"><span>3</span><span>1</span><span>1</span><span>2</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["CQ", "DQ", "CR", "BQ"], "correctIndex": 0, "explanationHtml": "Đổi <b>ie</b> → <code>x = (8, 4)<sup>T</sup></code>.<br>• y<sub>1</sub> = (3×8 + 1×4) mod 26 = 28 mod 26 = 2 → <b>C</b><br>• y<sub>2</sub> = (1×8 + 2×4) mod 26 = 16 mod 26 = 16 → <b>Q</b><br>⇒ Bản mã: <b>CQ</b>.", "source": "Vigener & Hill (Câu 38); Bổ sung (43); Luyện 26/09 (43); Quizit PDF (tr.16)", "pdfWarning": null}, {"id": "Q145", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ro”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>5</span><span>1</span><span>2</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["YT", "UJ", "ZT", "YU"], "correctIndex": 0, "explanationHtml": "Đổi <b>ro</b> → <code>x = (17, 14)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×17 + 5×14) mod 26 = 206 mod 26 = 24 → <b>Y</b><br>• y<sub>2</sub> = (1×17 + 2×14) mod 26 = 45 mod 26 = 19 → <b>T</b><br>⇒ Bản mã: <b>YT</b>.", "source": "Vigener & Hill (Câu 39); Bổ sung (44); Luyện 26/09 (44); Quizit PDF (tr.16–17)", "pdfWarning": null}, {"id": "Q146", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ko”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>3</span><span>1</span><span>1</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["SY", "QS", "TY", "SZ"], "correctIndex": 0, "explanationHtml": "Đổi <b>ko</b> → <code>x = (10, 14)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×10 + 3×14) mod 26 = 122 mod 26 = 18 → <b>S</b><br>• y<sub>2</sub> = (1×10 + 1×14) mod 26 = 24 mod 26 = 24 → <b>Y</b><br>⇒ Bản mã: <b>SY</b>.", "source": "Vigener & Hill (Câu 40); Bổ sung (45); Luyện 26/09 (45); Quizit PDF (tr.17)", "pdfWarning": null}, {"id": "Q147", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ma”</b> và khóa Hill <span class=\"mat mat-2\"><span>7</span><span>2</span><span>8</span><span>3</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["GS", "GY", "HS", "GT"], "correctIndex": 0, "explanationHtml": "Đổi <b>ma</b> → <code>x = (12, 0)<sup>T</sup></code>.<br>• y<sub>1</sub> = (7×12 + 2×0) mod 26 = 84 mod 26 = 6 → <b>G</b><br>• y<sub>2</sub> = (8×12 + 3×0) mod 26 = 96 mod 26 = 18 → <b>S</b><br>⇒ Bản mã: <b>GS</b>.", "source": "Vigener & Hill (Câu 41); Bổ sung (46); Luyện 26/09 (46); Quizit PDF (tr.17)", "pdfWarning": null}, {"id": "Q148", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“zu”</b> và khóa Hill <span class=\"mat mat-2\"><span>6</span><span>3</span><span>5</span><span>5</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["CR", "QT", "DR", "CS"], "correctIndex": 0, "explanationHtml": "Đổi <b>zu</b> → <code>x = (25, 20)<sup>T</sup></code>.<br>• y<sub>1</sub> = (6×25 + 3×20) mod 26 = 210 mod 26 = 2 → <b>C</b><br>• y<sub>2</sub> = (5×25 + 5×20) mod 26 = 225 mod 26 = 17 → <b>R</b><br>⇒ Bản mã: <b>CR</b>.", "source": "Vigener & Hill (Câu 42); Bổ sung (47); Luyện 26/09 (47); Quizit PDF (tr.17)", "pdfWarning": null}, {"id": "Q149", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“al”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>11</span><span>1</span><span>2</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["RW", "LW", "SW", "RX"], "correctIndex": 0, "explanationHtml": "Đổi <b>al</b> → <code>x = (0, 11)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×0 + 11×11) mod 26 = 121 mod 26 = 17 → <b>R</b><br>• y<sub>2</sub> = (1×0 + 2×11) mod 26 = 22 mod 26 = 22 → <b>W</b><br>⇒ Bản mã: <b>RW</b>.", "source": "Quizit PDF (tr.10–11)", "pdfWarning": null}, {"id": "Q150", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ta”</b> và khóa Hill <span class=\"mat mat-2\"><span>3</span><span>2</span><span>8</span><span>7</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["FW", "FM", "GW", "FX"], "correctIndex": 0, "explanationHtml": "Đổi <b>ta</b> → <code>x = (19, 0)<sup>T</sup></code>.<br>• y<sub>1</sub> = (3×19 + 2×0) mod 26 = 57 mod 26 = 5 → <b>F</b><br>• y<sub>2</sub> = (8×19 + 7×0) mod 26 = 152 mod 26 = 22 → <b>W</b><br>⇒ Bản mã: <b>FW</b>.", "source": "Quizit PDF (tr.11)", "pdfWarning": null}, {"id": "Q151", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“ip”</b> và khóa Hill <span class=\"mat mat-2\"><span>8</span><span>5</span><span>3</span><span>4</span></span>. Khi mã hóa theo hệ mã Hill với hàm mã <i>y = Kx (mod 26)</i>, ta thu được bản mã nào?", "options": ["JG", "FW", "KG", "JH"], "correctIndex": 0, "explanationHtml": "Đổi <b>ip</b> → <code>x = (8, 15)<sup>T</sup></code>.<br>• y<sub>1</sub> = (8×8 + 5×15) mod 26 = 139 mod 26 = 9 → <b>J</b><br>• y<sub>2</sub> = (3×8 + 4×15) mod 26 = 84 mod 26 = 6 → <b>G</b><br>⇒ Bản mã: <b>JG</b>.", "source": "Quizit PDF (tr.14)", "pdfWarning": null}, {"id": "Q152", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Nếu giữ nguyên bản rõ <b>“bu”</b> nhưng hoán đổi hai hàng của khóa gốc <span class=\"mat mat-2\"><span>7</span><span>9</span><span>2</span><span>3</span></span> thành <span class=\"mat mat-2\"><span>2</span><span>3</span><span>7</span><span>9</span></span>, khi mã hóa theo công thức <i>y = Kx (mod 26)</i> ta thu được bản mã nào?", "options": ["KF", "MF", "MB", "LF"], "correctIndex": 0, "explanationHtml": "Đổi <b>bu</b> → <code>x = (1, 20)<sup>T</sup></code>.<br>• y<sub>1</sub> = (2×1 + 3×20) mod 26 = 62 mod 26 = 10 → <b>K</b><br>• y<sub>2</sub> = (7×1 + 9×20) mod 26 = 187 mod 26 = 5 → <b>F</b><br>⇒ Bản mã: <b>KF</b>.", "source": "Quizit PDF (tr.8 - hoán đổi 2 hàng của khóa bài 'bu', PDF ghi nhầm MF)", "pdfWarning": "Quizit PDF (tr.8) ghi nhầm là MF; hoán đổi 2 hàng của khóa bài 'bu' (FK) phải đảo kết quả thành KF."}, {"id": "Q153", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Với quy ước A = 0, B = 1, …, Z = 25, khi biểu diễn bản rõ <b>“la”</b> thành vectơ cột số trong hệ mã Hill, ta nhận được vectơ nào?", "options": ["(11, 0)<sup>T</sup>", "(12, 1)<sup>T</sup>", "(10, 0)<sup>T</sup>", "(0, 11)<sup>T</sup>"], "correctIndex": 0, "explanationHtml": "Trong quy ước A = 0, …, Z = 25: <b>L = 11</b> và <b>A = 0</b> ⇒ vectơ cột bản rõ là <b>(11, 0)<sup>T</sup></b>.", "source": "Answers - Quizit.online.pdf (tr.10)", "pdfWarning": null}, {"id": "Q154", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Với khóa Hill <span class=\"mat mat-2\"><span>9</span><span>7</span><span>3</span><span>4</span></span> và bản rõ <b>“ka”</b> (quy ước A=0…Z=25), vectơ tích <i>Kx</i> <b>trước khi lấy modulo 26</b> là vectơ nào?", "options": ["(90, 30)<sup>T</sup>", "(12, 4)<sup>T</sup>", "(97, 34)<sup>T</sup>", "(30, 90)<sup>T</sup>"], "correctIndex": 0, "explanationHtml": "Ta có K=10, A=0 ⇒ <code>x = (10, 0)<sup>T</sup></code>.<br>• Hàng 1: 9×10 + 7×0 = <b>90</b><br>• Hàng 2: 3×10 + 4×0 = <b>30</b><br>⇒ Vectơ tích trước khi lấy mod 26 là <b>(90, 30)<sup>T</sup></b> (sau khi lấy mod 26 được (12, 4)<sup>T</sup> = ME).", "source": "Answers - Quizit.online.pdf (tr.11)", "pdfWarning": null}, {"id": "Q155", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Cho bản rõ <b>“jo”</b> và khóa Hill <span class=\"mat mat-2\"><span>9</span><span>3</span><span>5</span><span>2</span></span>. Sau khi nhân ma trận <i>y = Kx</i> và lấy modulo 26, <b>vectơ bản mã</b> nào đúng trước khi đổi ngược sang chữ cái?", "options": ["(19, 21)", "(21, 19)", "(19, 17)", "(13, 21)"], "correctIndex": 0, "explanationHtml": "Đổi <b>jo</b> → <code>x = (9, 14)<sup>T</sup></code>.<br>• y<sub>1</sub> = (9×9 + 3×14) mod 26 = 123 mod 26 = <b>19</b> (T)<br>• y<sub>2</sub> = (5×9 + 2×14) mod 26 = 73 mod 26 = <b>21</b> (V)<br>⇒ Vectơ bản mã là <b>(19, 21)</b>.", "source": "Answers - Quizit.online.pdf (tr.13)", "pdfWarning": null}, {"id": "Q156", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Khi mã hóa bản rõ <b>“hp”</b> bằng khóa Hill <span class=\"mat mat-2\"><span>8</span><span>5</span><span>3</span><span>4</span></span>, một học sinh tính được hàng thứ nhất là <b>131</b> rồi đổi sai chữ cái. Sai sót chính của học sinh là gì?", "options": ["Không lấy 131 theo modulo 26", "Đổi nhầm chữ H thành 8 thay vì 7", "Quên đảo vị trí hai hàng của ma trận khóa", "Dùng modulo 25 thay vì modulo 26"], "correctIndex": 0, "explanationHtml": "Với H=7, P=15: hàng 1 đúng là <code>8×7 + 5×15 = 56 + 75 = 131</code>. Bước tiếp theo bắt buộc phải lấy <b>131 mod 26 = 1 → B</b> (hàng 2: 81 mod 26 = 3 → D, ra bản mã BD).", "source": "Answers - Quizit.online.pdf (tr.14)", "pdfWarning": null}, {"id": "Q157", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Với mật mã Hill 3×3 và từ khóa <b>“GYBNQKURP”</b> <span class=\"mat mat-3\"><span>6</span><span>24</span><span>1</span><span>13</span><span>16</span><span>10</span><span>20</span><span>17</span><span>15</span></span>, khi mã hóa bản rõ <b>“SAN”</b> ta thu được bản mã nào?", "options": ["RAJ", "POH", "YGQ", "SBL"], "correctIndex": 0, "explanationHtml": "Đổi SAN → <code>(18, 0, 13)<sup>T</sup></code>:<br>• y<sub>1</sub> = (6×18 + 24×0 + 1×13) mod 26 = 121 mod 26 = 17 (<b>R</b>)<br>• y<sub>2</sub> = (13×18 + 16×0 + 10×13) mod 26 = 364 mod 26 = 0 (<b>A</b>)<br>• y<sub>3</sub> = (20×18 + 17×0 + 15×13) mod 26 = 555 mod 26 = 9 (<b>J</b>)<br>⇒ Bản mã: <b>RAJ</b>.", "source": "Answers - Quizit.online.pdf (tr.28)", "pdfWarning": null}, {"id": "Q158", "kind": "calc", "category": "calc_hill", "categoryLabel": "Tính toán: Mã Hill", "questionHtml": "Với mật mã Hill 3×3 và từ khóa <b>“GYBNQKURP”</b> <span class=\"mat mat-3\"><span>6</span><span>24</span><span>1</span><span>13</span><span>16</span><span>10</span><span>20</span><span>17</span><span>15</span></span>, bản rõ 3 ký tự tương ứng với bản mã <b>“YGQ”</b> là gì? <i>(Lưu ý: đề gốc Quizit ghi đáp án là từ đầy đủ “SECRET”)</i>", "options": ["SEC (3 ký tự đầu của SECRET)", "SAN", "ACT", "CAT"], "correctIndex": 0, "explanationHtml": "Từ khóa GYBNQKURP có ma trận nghịch đảo <code>K<sup>−1</sup> = [[8,5,10],[21,8,21],[21,12,8]] (mod 26)</code>.<br>Nhân với YGQ = (24, 6, 16)<sup>T</sup>: x<sub>1</sub> = 382 mod 26 = 18 (<b>S</b>), x<sub>2</sub> = 888 mod 26 = 4 (<b>E</b>), x<sub>3</sub> = 704 mod 26 = 2 (<b>C</b>) ⇒ <b>SEC</b>.", "source": "Answers - Quizit.online.pdf (tr.27)", "pdfWarning": "Quizit PDF (tr.27) ghi đáp án là 'SECRET' (6 chữ) dù bản mã 'YGQ' chỉ có 3 chữ; giải mã chính xác YGQ ra 'SEC' (3 chữ đầu của SECRET)."}, {"id": "Q159", "kind": "calc", "category": "calc_playfair", "categoryLabel": "Tính toán: Mã Playfair", "questionHtml": "Văn bản <b>“SANFOUNDRY”</b> được mã hóa bằng mật mã Playfair với từ khóa <b>“SECRET”</b> (gộp chữ J vào I) sẽ cho bản mã nào?", "options": ["AHQAPNPAFR", "AHQAPNPBFR", "BHRAPNPAFR", "AHQBOMPAFR"], "correctIndex": 0, "explanationHtml": "Bảng khóa Playfair 5×5 (từ khóa SECRET):<table class=\"pf-mini\"><tr><td>S</td><td>E</td><td>C</td><td>R</td><td>T</td></tr><tr><td>A</td><td>B</td><td>D</td><td>F</td><td>G</td></tr><tr><td>H</td><td>I/J</td><td>K</td><td>L</td><td>M</td></tr><tr><td>N</td><td>O</td><td>P</td><td>Q</td><td>U</td></tr><tr><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr></table>Chia 5 cặp: <b>SA</b> (cùng cột → AH), <b>NF</b> (hình chữ nhật → QA), <b>OU</b> (cùng hàng → PN), <b>ND</b> (hình chữ nhật → PA), <b>RY</b> (cùng cột → FR).<br>⇒ Bản mã: <b>AHQAPNPAFR</b>.", "source": "Answers - Quizit.online.pdf (tr.34)", "pdfWarning": null}, {"id": "Q160", "kind": "calc", "category": "calc_playfair", "categoryLabel": "Tính toán: Mã Playfair", "questionHtml": "Với mật mã Playfair dùng từ khóa <b>“SECRET”</b> (gộp chữ J vào I), bản rõ tương ứng với bản mã <b>“BPKYFS”</b> là từ nào?", "options": ["DOLLAR (giải mã trực tiếp ra DOLXAR)", "SECRET", "CIPHER", "LETTER"], "correctIndex": 0, "explanationHtml": "Bảng khóa Playfair 5×5 (từ khóa SECRET):<table class=\"pf-mini\"><tr><td>S</td><td>E</td><td>C</td><td>R</td><td>T</td></tr><tr><td>A</td><td>B</td><td>D</td><td>F</td><td>G</td></tr><tr><td>H</td><td>I/J</td><td>K</td><td>L</td><td>M</td></tr><tr><td>N</td><td>O</td><td>P</td><td>Q</td><td>U</td></tr><tr><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr></table>Giải mã 3 cặp (đều dạng hình chữ nhật): <b>BP → DO</b>, <b>KY → LX</b>, <b>FS → AR</b> ⇒ <b>DOLXAR</b>.<br>Ký tự đệm X đại diện cho chữ L thứ hai của cặp trùng LL ⇒ từ có nghĩa tương ứng là <b>DOLLAR</b>.", "source": "Answers - Quizit.online.pdf (tr.33)", "pdfWarning": "Giải mã trực tiếp BPKYFS ra DOLXAR; đề Sanfoundry/Quizit quy ước thay chữ L thứ hai bằng X nên đáp án là DOLLAR."}, {"id": "Q161", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Người A chọn các thông số RSA <b>p = 17, q = 3, e = 5</b>. Khóa công khai <i>PU = (n, e)</i> và khóa bí mật <i>PR = (n, d)</i> của A lần lượt là gì?", "options": ["PU = (51, 5) và PR = (51, 13)", "PU = (51, 5) và PR = (51, 7)", "PU = (32, 5) và PR = (32, 13)", "PU = (51, 13) và PR = (51, 5)"], "correctIndex": 0, "explanationHtml": "• <code>n = 17 × 3 = 51</code>; <code>φ(n) = 16 × 2 = 32</code>.<br>• Khóa công khai: <b>PU = (51, 5)</b>.<br>• Tìm <code>d = 5<sup>−1</sup> mod 32</code>: vì <code>5 × 13 = 65 = 2×32 + 1 ≡ 1 (mod 32)</code> ⇒ <b>d = 13</b> ⇒ Khóa bí mật: <b>PR = (51, 13)</b>.", "source": "Bài tập RSA.docx (Bài 1)", "pdfWarning": null}, {"id": "Q162", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Người A chọn các thông số RSA <b>p = 17, q = 3, e = 5</b>. Khóa công khai <i>(n, e)</i> của A là cặp nào?", "options": ["(51, 5)", "(32, 5)", "(51, 13)", "(20, 5)"], "correctIndex": 0, "explanationHtml": "Khóa công khai RSA là cặp <code>(n, e)</code> với <code>n = p × q = 17 × 3 = 51</code> và <code>e = 5</code> ⇒ <b>(51, 5)</b>.", "source": "Bài tập RSA.docx (Bài 8); Luyện 26/09 (Câu 20); Quizit PDF (tr.24)", "pdfWarning": null}, {"id": "Q163", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Người A có khóa RSA (p, q, e) = (17, 3, 5); Người B có khóa RSA (p, q, e) = (11, 5, 13). A gửi bản tin m = 10 cho B theo quy trình <b>mã trước, ký sau</b>. Hỏi A sử dụng khóa nào để <b>mã hóa</b>?", "options": ["Khóa công khai của B: PU_B = (55, 13)", "Khóa bí mật của A: PR_A = (51, 13)", "Khóa công khai của A: PU_A = (51, 5)", "Khóa bí mật của B: PR_B = (55, 37)"], "correctIndex": 0, "explanationHtml": "Để bảo mật nội dung sao cho chỉ B đọc được, A dùng <b>khóa công khai của người nhận B</b> để mã hóa: <code>n<sub>B</sub> = 11 × 5 = 55, e<sub>B</sub> = 13 ⇒ PU<sub>B</sub> = (55, 13)</code> (tính ra bản mã <code>10<sup>13</sup> mod 55 = 10</code>). Sau đó ở bước ký, A mới dùng khóa bí mật của A là <code>PR<sub>A</sub> = (51, 13)</code>.", "source": "Bài tập RSA.docx (Bài 2)", "pdfWarning": null}, {"id": "Q164", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản rõ <b>x = 20</b> và khóa công khai RSA <b>n = 161, e = 35</b>. Khi mã hóa theo hệ mã RSA (<i>y = x<sup>e</sup> mod n</i>), bản mã thu được là bao nhiêu?", "options": ["83", "84", "82", "85"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 20<sup>35</sup> mod 161</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>35 = 1 + 2 + 32</code>.<br>• Các lũy thừa mod 161: 20<sup>1</sup>≡20, 20<sup>2</sup>≡78, 20<sup>4</sup>≡127, 20<sup>8</sup>≡29, 20<sup>16</sup>≡36, 20<sup>32</sup>≡8.<br>• Suy ra: <code>y ≡ 20 × 78 × 8 ≡ <b>83</b> (mod 161)</code>.", "source": "Bài tập RSA.docx (Bài 3)", "pdfWarning": null}, {"id": "Q165", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản mã RSA <b>y = 36</b> và khóa riêng xác định bởi <b>p = 7, q = 23, e = 13</b>. Khi giải mã theo hệ RSA, bản rõ thu được là bao nhiêu?", "options": ["29", "8", "30", "28"], "correctIndex": 0, "explanationHtml": "1. <code>n = 7 × 23 = 161</code>; <code>φ(n) = 6 × 22 = 132</code>.<br>2. Tìm <code>d = 13<sup>−1</sup> mod 132 = <b>61</b></code> (vì <code>13 × 61 = 793 ≡ 1 mod 132</code>).<br>3. Giải mã <code>x = 36<sup>61</sup> mod 161</code> (phân tích <code>61 = 1 + 4 + 8 + 16 + 32</code>):<br>• Các lũy thừa mod 161: 36<sup>1</sup>≡36, 36<sup>2</sup>≡8, 36<sup>4</sup>≡64, 36<sup>8</sup>≡71, 36<sup>16</sup>≡50, 36<sup>32</sup>≡85.<br>• Suy ra: <code>x ≡ 36 × 64 × 71 × 50 × 85 ≡ <b>29</b> (mod 161)</code>.", "source": "Bài tập RSA.docx (Bài 4)", "pdfWarning": null}, {"id": "Q166", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản rõ <b>x = 22</b> và khóa công khai RSA <b>n = 265, e = 11</b>. Khi mã hóa theo hệ mã RSA (<i>y = x<sup>e</sup> mod n</i>), bản mã thu được là bao nhiêu?", "options": ["238", "239", "237", "240"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 22<sup>11</sup> mod 265</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>11 = 1 + 2 + 8</code>.<br>• Các lũy thừa mod 265: 22<sup>1</sup>≡22, 22<sup>2</sup>≡219, 22<sup>4</sup>≡261, 22<sup>8</sup>≡16.<br>• Suy ra: <code>y ≡ 22 × 219 × 16 ≡ <b>238</b> (mod 265)</code>.", "source": "Bài tập RSA.docx (Bài 5)", "pdfWarning": null}, {"id": "Q167", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản rõ <b>x = 25</b> và khóa công khai RSA <b>n = 221, e = 37</b>. Khi mã hóa theo hệ mã RSA (<i>y = x<sup>e</sup> mod n</i>), bản mã thu được là bao nhiêu?", "options": ["77", "78", "76", "79"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 25<sup>37</sup> mod 221</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>37 = 1 + 4 + 32</code>.<br>• Các lũy thừa mod 221: 25<sup>1</sup>≡25, 25<sup>2</sup>≡183, 25<sup>4</sup>≡118, 25<sup>8</sup>≡1, 25<sup>16</sup>≡1, 25<sup>32</sup>≡1.<br>• Suy ra: <code>y ≡ 25 × 118 × 1 ≡ <b>77</b> (mod 221)</code>.", "source": "Bài tập RSA.docx (Bài 6); Luyện 26/09 (Câu 18); Quizit PDF (tr.23)", "pdfWarning": null}, {"id": "Q168", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản mã RSA <b>y = 77</b> và khóa riêng xác định bởi <b>p = 13, q = 17, e = 37</b>. Khi giải mã theo hệ RSA, bản rõ thu được là bao nhiêu?", "options": ["25", "26", "24", "27"], "correctIndex": 0, "explanationHtml": "1. <code>n = 13 × 17 = 221</code>; <code>φ(n) = 12 × 16 = 192</code>.<br>2. Tìm <code>d = 37<sup>−1</sup> mod 192 = <b>109</b></code> (vì <code>37 × 109 = 4033 ≡ 1 mod 192</code>).<br>3. Giải mã <code>x = 77<sup>109</sup> mod 221</code> (phân tích <code>109 = 1 + 4 + 8 + 32 + 64</code>):<br>• Các lũy thừa mod 221: 77<sup>1</sup>≡77, 77<sup>2</sup>≡183, 77<sup>4</sup>≡118, 77<sup>8</sup>≡1, 77<sup>16</sup>≡1, 77<sup>32</sup>≡1, 77<sup>64</sup>≡1.<br>• Suy ra: <code>x ≡ 77 × 118 × 1 × 1 × 1 ≡ <b>25</b> (mod 221)</code>.", "source": "Bài tập RSA.docx (Bài 7); Luyện 26/09 (Câu 19); Quizit PDF (tr.23–24)", "pdfWarning": null}, {"id": "Q169", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản mã RSA <b>y = 168</b> và khóa riêng xác định bởi <b>p = 13, q = 17, e = 7</b>. Khi giải mã theo hệ RSA, bản rõ thu được là bao nhiêu?", "options": ["25", "26", "24", "27"], "correctIndex": 0, "explanationHtml": "1. <code>n = 13 × 17 = 221</code>; <code>φ(n) = 12 × 16 = 192</code>.<br>2. Tìm <code>d = 7<sup>−1</sup> mod 192 = <b>55</b></code> (vì <code>7 × 55 = 385 ≡ 1 mod 192</code>).<br>3. Giải mã <code>x = 168<sup>55</sup> mod 221</code> (phân tích <code>55 = 1 + 2 + 4 + 16 + 32</code>):<br>• Các lũy thừa mod 221: 168<sup>1</sup>≡168, 168<sup>2</sup>≡157, 168<sup>4</sup>≡118, 168<sup>8</sup>≡1, 168<sup>16</sup>≡1, 168<sup>32</sup>≡1.<br>• Suy ra: <code>x ≡ 168 × 157 × 118 × 1 × 1 ≡ <b>25</b> (mod 221)</code>.", "source": "Bài tập RSA.docx (Bài 9); Luyện 26/09 (Câu 21); Quizit PDF (tr.24)", "pdfWarning": null}, {"id": "Q170", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản rõ <b>x = 12</b> và khóa công khai RSA <b>n = 77, e = 7</b>. Khi mã hóa theo hệ mã RSA (<i>y = x<sup>e</sup> mod n</i>), bản mã thu được là bao nhiêu?", "options": ["12", "24", "35", "65"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 12<sup>7</sup> mod 77</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>7 = 1 + 2 + 4</code>.<br>• Các lũy thừa mod 77: 12<sup>1</sup>≡12, 12<sup>2</sup>≡67, 12<sup>4</sup>≡23.<br>• Suy ra: <code>y ≡ 12 × 67 × 23 ≡ <b>12</b> (mod 77)</code>.", "source": "Bài tập RSA.docx (Bài 10); Luyện 26/09 (Câu 22); Quizit PDF (tr.24 - ghi nhầm 24)", "pdfWarning": "Quizit PDF (tr.24) ghi nhầm là 24. Thực tế 12^7 mod 77 = 12 (kiểm nhanh bằng Fermat + CRT: 12^7 ≡ 5 mod 7 và 12^7 ≡ 1 mod 11 ⇒ 12)."}, {"id": "Q171", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản mã RSA <b>y = 12</b> và khóa riêng xác định bởi <b>p = 13, q = 7, e = 7</b>. Khi giải mã theo hệ RSA, bản rõ thu được là bao nhiêu?", "options": ["12", "13", "11", "14"], "correctIndex": 0, "explanationHtml": "1. <code>n = 13 × 7 = 91</code>; <code>φ(n) = 12 × 6 = 72</code>.<br>2. Tìm <code>d = 7<sup>−1</sup> mod 72 = <b>31</b></code> (vì <code>7 × 31 = 217 ≡ 1 mod 72</code>).<br>3. Giải mã <code>x = 12<sup>31</sup> mod 91</code> (phân tích <code>31 = 1 + 2 + 4 + 8 + 16</code>):<br>• Các lũy thừa mod 91: 12<sup>1</sup>≡12, 12<sup>2</sup>≡53, 12<sup>4</sup>≡79, 12<sup>8</sup>≡53, 12<sup>16</sup>≡79.<br>• Suy ra: <code>x ≡ 12 × 53 × 79 × 53 × 79 ≡ <b>12</b> (mod 91)</code>.", "source": "Bài tập RSA.docx (Bài 11); Luyện 26/09 (Câu 23); Quizit PDF (tr.25)", "pdfWarning": null}, {"id": "Q172", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản mã RSA <b>y = 2</b> và khóa riêng xác định bởi <b>p = 3, q = 7, e = 5</b>. Khi giải mã theo hệ RSA, bản rõ thu được là bao nhiêu?", "options": ["11", "12", "10", "13"], "correctIndex": 0, "explanationHtml": "1. <code>n = 3 × 7 = 21</code>; <code>φ(n) = 2 × 6 = 12</code>.<br>2. Tìm <code>d = 5<sup>−1</sup> mod 12 = <b>5</b></code> (vì <code>5 × 5 = 25 ≡ 1 mod 12</code>).<br>3. Giải mã <code>x = 2<sup>5</sup> mod 21</code> (phân tích <code>5 = 1 + 4</code>):<br>• Các lũy thừa mod 21: 2<sup>1</sup>≡2, 2<sup>2</sup>≡4, 2<sup>4</sup>≡16.<br>• Suy ra: <code>x ≡ 2 × 16 ≡ <b>11</b> (mod 21)</code>.", "source": "Bài tập RSA.docx (Bài 12); Luyện 26/09 (Câu 24); Quizit PDF (tr.25)", "pdfWarning": null}, {"id": "Q173", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản rõ <b>x = 11</b> và khóa công khai RSA <b>n = 21, e = 5</b>. Khi mã hóa theo hệ mã RSA (<i>y = x<sup>e</sup> mod n</i>), bản mã thu được là bao nhiêu?", "options": ["2", "3", "1", "4"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 11<sup>5</sup> mod 21</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>5 = 1 + 4</code>.<br>• Các lũy thừa mod 21: 11<sup>1</sup>≡11, 11<sup>2</sup>≡16, 11<sup>4</sup>≡4.<br>• Suy ra: <code>y ≡ 11 × 4 ≡ <b>2</b> (mod 21)</code>.", "source": "Bài tập RSA.docx (Bài 13); Luyện 26/09 (Câu 25); Quizit PDF (tr.25)", "pdfWarning": null}, {"id": "Q174", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản mã RSA <b>y = 15</b> và khóa riêng xác định bởi <b>p = 3, q = 7, e = 5</b>. Khi giải mã theo hệ RSA, bản rõ thu được là bao nhiêu?", "options": ["15", "16", "14", "17"], "correctIndex": 0, "explanationHtml": "1. <code>n = 3 × 7 = 21</code>; <code>φ(n) = 2 × 6 = 12</code>.<br>2. Tìm <code>d = 5<sup>−1</sup> mod 12 = <b>5</b></code> (vì <code>5 × 5 = 25 ≡ 1 mod 12</code>).<br>3. Giải mã <code>x = 15<sup>5</sup> mod 21</code> (phân tích <code>5 = 1 + 4</code>):<br>• Các lũy thừa mod 21: 15<sup>1</sup>≡15, 15<sup>2</sup>≡15, 15<sup>4</sup>≡15.<br>• Suy ra: <code>x ≡ 15 × 15 ≡ <b>15</b> (mod 21)</code>.", "source": "Bài tập RSA.docx (Bài 14); Luyện 26/09 (Câu 26); Quizit PDF (tr.26)", "pdfWarning": null}, {"id": "Q175", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản rõ <b>x = 15</b> và khóa công khai RSA <b>n = 21, e = 5</b>. Khi mã hóa theo hệ mã RSA (<i>y = x<sup>e</sup> mod n</i>), bản mã thu được là bao nhiêu?", "options": ["15", "16", "14", "17"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 15<sup>5</sup> mod 21</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>5 = 1 + 4</code>.<br>• Các lũy thừa mod 21: 15<sup>1</sup>≡15, 15<sup>2</sup>≡15, 15<sup>4</sup>≡15.<br>• Suy ra: <code>y ≡ 15 × 15 ≡ <b>15</b> (mod 21)</code>.", "source": "Bài tập RSA.docx (Bài 15); Luyện 26/09 (Câu 27); Quizit PDF (tr.26)", "pdfWarning": null}, {"id": "Q176", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản mã RSA <b>y = 20</b> và khóa riêng xác định bởi <b>p = 3, q = 11, e = 7</b>. Khi giải mã theo hệ RSA, bản rõ thu được là bao nhiêu?", "options": ["14", "26", "15", "13"], "correctIndex": 0, "explanationHtml": "1. <code>n = 3 × 11 = 33</code>; <code>φ(n) = 2 × 10 = 20</code>.<br>2. Tìm <code>d = 7<sup>−1</sup> mod 20 = <b>3</b></code> (vì <code>7 × 3 = 21 ≡ 1 mod 20</code>).<br>3. Giải mã <code>x = 20<sup>3</sup> mod 33</code> (phân tích <code>3 = 1 + 2</code>):<br>• Các lũy thừa mod 33: 20<sup>1</sup>≡20, 20<sup>2</sup>≡4.<br>• Suy ra: <code>x ≡ 20 × 4 ≡ <b>14</b> (mod 33)</code>.", "source": "Bài tập RSA.docx (Bài 16); Luyện 26/09 (Câu 28); Quizit PDF (tr.26)", "pdfWarning": null}, {"id": "Q177", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho bản rõ <b>x = 14</b> và khóa công khai RSA <b>n = 33, e = 7</b>. Khi mã hóa theo hệ mã RSA (<i>y = x<sup>e</sup> mod n</i>), bản mã thu được là bao nhiêu?", "options": ["20", "21", "19", "22"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 14<sup>7</sup> mod 33</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>7 = 1 + 2 + 4</code>.<br>• Các lũy thừa mod 33: 14<sup>1</sup>≡14, 14<sup>2</sup>≡31, 14<sup>4</sup>≡4.<br>• Suy ra: <code>y ≡ 14 × 31 × 4 ≡ <b>20</b> (mod 33)</code>.", "source": "Bài tập RSA.docx (Bài 17); Luyện 26/09 (Câu 29); Quizit PDF (tr.26–27)", "pdfWarning": null}, {"id": "Q178", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Với các tham số RSA <b>p = 11, q = 7, e = 17</b>, cặp khóa công khai và khóa bí mật nào đúng?", "options": ["Khóa công khai (77, 17), khóa bí mật (77, 53)", "Khóa công khai (187, 23), khóa bí mật (187, 17)", "Khóa công khai (77, 17), khóa bí mật (77, 23)", "Khóa công khai (60, 17), khóa bí mật (60, 53)"], "correctIndex": 0, "explanationHtml": "1. <code>n = 11 × 7 = 77</code>; <code>φ(n) = 10 × 6 = 60</code>.<br>2. Tìm <code>d = 17<sup>−1</sup> mod 60</code> bằng Euclid mở rộng:<br>• 60 = 3×17 + 9 (t = 0 - 3×(1) = -3)<br>• 17 = 1×9 + 8 (t = 1 - 1×(-3) = 4)<br>• 9 = 1×8 + 1 (t = -3 - 1×(4) = -7)<br>• 8 = 8×1 + 0 (t = 4 - 8×(-7) = 60)<br>⇒ <b>d = 53</b> (kiểm tra: <code>17 × 53 = 901 ≡ 1 (mod 60)</code>).", "source": "Quizit PDF (tr.35–36 - PDF ghi nhầm (187,23)/(187,17))", "pdfWarning": "Quizit PDF (tr.35–36) ghi nhầm đáp án thành (187, 23) và (187, 17). Với p=11, q=7, e=17 thì n=77, φ(n)=60, d=53."}, {"id": "Q179", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Với các tham số RSA <b>p = 13, q = 19, e = 7</b>, cặp khóa công khai và khóa bí mật nào đúng?", "options": ["Khóa công khai (247, 7), khóa bí mật (247, 31)", "Khóa công khai (247, 7), khóa bí mật (247, 103)", "Khóa công khai (247, 7), khóa bí mật (247, 61)", "Khóa công khai (216, 7), khóa bí mật (216, 31)"], "correctIndex": 0, "explanationHtml": "1. <code>n = 13 × 19 = 247</code>; <code>φ(n) = 12 × 18 = 216</code>.<br>2. Tìm <code>d = 7<sup>−1</sup> mod 216</code> bằng Euclid mở rộng:<br>• 216 = 30×7 + 6 (t = 0 - 30×(1) = -30)<br>• 7 = 1×6 + 1 (t = 1 - 1×(-30) = 31)<br>• 6 = 6×1 + 0 (t = -30 - 6×(31) = -216)<br>⇒ <b>d = 31</b> (kiểm tra: <code>7 × 31 = 217 ≡ 1 (mod 216)</code>).", "source": "Quizit PDF (tr.36 - PDF ghi nhầm d=103)", "pdfWarning": "Quizit PDF (tr.36) ghi nhầm d = 103 (7×103 = 721 ≡ 73 ≠ 1 mod 216). Đáp án đúng là d = 31 (7×31 = 217 ≡ 1 mod 216)."}, {"id": "Q180", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho các tham số RSA <b>p = 41, q = 43, e = 17</b> và φ(n) = 1680. Giá trị đúng của số mũ bí mật <i>d</i> (thỏa mãn <i>ed ≡ 1 mod φ(n)</i>) là bao nhiêu?", "options": ["593", "493", "613", "841"], "correctIndex": 0, "explanationHtml": "1. <code>n = 41 × 43 = 1763</code>; <code>φ(n) = 40 × 42 = 1680</code>.<br>2. Tìm <code>d = 17<sup>−1</sup> mod 1680</code> bằng Euclid mở rộng:<br>• 1680 = 98×17 + 14 (t = 0 - 98×(1) = -98)<br>• 17 = 1×14 + 3 (t = 1 - 1×(-98) = 99)<br>• 14 = 4×3 + 2 (t = -98 - 4×(99) = -494)<br>• 3 = 1×2 + 1 (t = 99 - 1×(-494) = 593)<br>• 2 = 2×1 + 0 (t = -494 - 2×(593) = -1680)<br>⇒ <b>d = 593</b> (kiểm tra: <code>17 × 593 = 10081 ≡ 1 (mod 1680)</code>).", "source": "Quizit PDF (tr.37)", "pdfWarning": null}, {"id": "Q181", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Cho các tham số RSA <b>p = 59, q = 61, e = 37</b> và φ(n) = 3480. Cặp khóa bí mật <i>(n, d)</i> đúng là cặp nào?", "options": ["(3599, 1693)", "(3599, 1493)", "(3480, 1693)", "(3599, 1873)"], "correctIndex": 0, "explanationHtml": "1. <code>n = 59 × 61 = 3599</code>; <code>φ(n) = 58 × 60 = 3480</code>.<br>2. Tìm <code>d = 37<sup>−1</sup> mod 3480</code> bằng Euclid mở rộng:<br>• 3480 = 94×37 + 2 (t = 0 - 94×(1) = -94)<br>• 37 = 18×2 + 1 (t = 1 - 18×(-94) = 1693)<br>• 2 = 2×1 + 0 (t = -94 - 2×(1693) = -3480)<br>⇒ <b>d = 1693</b> (kiểm tra: <code>37 × 1693 = 62641 ≡ 1 (mod 3480)</code>).", "source": "Quizit PDF (tr.38)", "pdfWarning": null}, {"id": "Q182", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Thực hiện mã hóa RSA với <b>p = 11, q = 13</b> (n = 143), số mũ công khai <b>e = 7</b> và bản rõ <b>M = 7</b>. Bản mã thu được là bao nhiêu?", "options": ["6", "7", "5", "8"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 7<sup>7</sup> mod 143</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>7 = 1 + 2 + 4</code>.<br>• Các lũy thừa mod 143: 7<sup>1</sup>≡7, 7<sup>2</sup>≡49, 7<sup>4</sup>≡113.<br>• Suy ra: <code>y ≡ 7 × 49 × 113 ≡ <b>6</b> (mod 143)</code>.", "source": "Quizit PDF (tr.40 - thiếu e, bổ sung e=7 theo Stallings)", "pdfWarning": "Quizit PDF (tr.40–41) bị khuyết tham số e trong đề; đã bổ sung e = 7 theo bài tập chuẩn giáo trình Stallings."}, {"id": "Q183", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Thực hiện mã hóa RSA với <b>p = 17, q = 31</b> (n = 527), số mũ công khai <b>e = 7</b> và bản rõ <b>M = 2</b>. Bản mã thu được là bao nhiêu?", "options": ["128", "129", "127", "130"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 2<sup>7</sup> mod 527</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>7 = 1 + 2 + 4</code>.<br>• Các lũy thừa mod 527: 2<sup>1</sup>≡2, 2<sup>2</sup>≡4, 2<sup>4</sup>≡16.<br>• Suy ra: <code>y ≡ 2 × 4 × 16 ≡ <b>128</b> (mod 527)</code>.", "source": "Quizit PDF (tr.40 - thiếu e, bổ sung e=7 theo Stallings)", "pdfWarning": "Quizit PDF (tr.40–41) bị khuyết tham số e trong đề; đã bổ sung e = 7 theo bài tập chuẩn giáo trình Stallings."}, {"id": "Q184", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Thực hiện mã hóa RSA với <b>p = 3, q = 11</b> (n = 33), số mũ công khai <b>e = 3</b> và bản rõ <b>M = 5</b>. Bản mã thu được là bao nhiêu?", "options": ["26", "27", "25", "28"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 5<sup>3</sup> mod 33</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>3 = 1 + 2</code>.<br>• Các lũy thừa mod 33: 5<sup>1</sup>≡5, 5<sup>2</sup>≡25.<br>• Suy ra: <code>y ≡ 5 × 25 ≡ <b>26</b> (mod 33)</code>.", "source": "Quizit PDF (tr.40 - thiếu e, bổ sung e=3 theo Stallings)", "pdfWarning": "Quizit PDF (tr.40–41) bị khuyết tham số e trong đề; đã bổ sung e = 3 theo bài tập chuẩn giáo trình Stallings."}, {"id": "Q185", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Thực hiện mã hóa RSA với <b>p = 7, q = 11</b> (n = 77), số mũ công khai <b>e = 17</b> và bản rõ <b>M = 8</b>. Bản mã thu được là bao nhiêu?", "options": ["57", "58", "56", "59"], "correctIndex": 0, "explanationHtml": "Tính <code>y = 8<sup>17</sup> mod 77</code> bằng bình phương & nhân:<br>• Phân tích số mũ: <code>17 = 1 + 16</code>.<br>• Các lũy thừa mod 77: 8<sup>1</sup>≡8, 8<sup>2</sup>≡64, 8<sup>4</sup>≡15, 8<sup>8</sup>≡71, 8<sup>16</sup>≡36.<br>• Suy ra: <code>y ≡ 8 × 36 ≡ <b>57</b> (mod 77)</code>.", "source": "Quizit PDF (tr.40–41 - thiếu e, bổ sung e=17 theo Stallings)", "pdfWarning": "Quizit PDF (tr.40–41) bị khuyết tham số e trong đề; đã bổ sung e = 17 theo bài tập chuẩn giáo trình Stallings."}, {"id": "Q186", "kind": "calc", "category": "calc_rsa", "categoryLabel": "Tính toán: Hệ mã RSA", "questionHtml": "Với hai số nguyên tố RSA <b>p = 47</b> và <b>q = 53</b>, giá trị chính xác của <i>n = p·q</i>, <i>φ(n)</i> và cặp khóa công khai hợp lệ <i>(n, e)</i> với <i>e = 29</i> là gì?", "options": ["n = 2491, φ(n) = 2392, khóa công khai (2491, 29)", "n = 2509, φ(n) = 2448, khóa công khai (2509, 29)", "n = 2491, φ(n) = 2448, khóa công khai (2491, 29)", "n = 2392, φ(n) = 2491, khóa công khai (2392, 29)"], "correctIndex": 0, "explanationHtml": "• <code>n = 47 × 53 = <b>2491</b></code>.<br>• <code>φ(n) = (47 − 1)(53 − 1) = 46 × 52 = <b>2392</b></code>.<br>• Vì <code>gcd(29, 2392) = 1</code> nên cặp khóa công khai hợp lệ là <b>(2491, 29)</b>.", "source": "Answers - Quizit.online.pdf (tr.37 — đã đính chính số liệu)", "pdfWarning": "Quizit PDF (tr.37) bị sai số liệu: ghi n=2509 và φ(n)=2448. Thực tế 47×53 = 2491 và 46×52 = 2392."}];
+
+const STORAGE_KEY = "infosec_quiz_state_v2";
+
+const state = {
+  mode: "practice",         // 'practice' | 'tf' | 'exam'
+  viewMode: "focus",        // 'focus' | 'list'
+  filter: "all",
+  category: "all",
+  search: "",
+  shuffleOpts: true,
+  order: QUESTIONS.map(q => q.id),
+  optOrders: {},            // qid -> shuffled indices array
+  tfSetup: {},              // qid -> { isTrue: bool, shownIdx: int } (persisted!)
+  practiceAns: {},          // qid -> chosen original option index
+  tfAns: {},                // qid -> bool (user clicked True or False)
+  bookmarks: {},            // qid -> true
+  focusIdx: 0,
+  theme: "light",
+  // Exam runtime
+  examActive: false,
+  examSubmitted: false,
+  examIds: [],
+  examAns: {},              // qid -> original option index
+  examSecondsLeft: 0,
+  examTimerHandle: null
+};
+
+const qMap = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+function stripHtml(s) {
+  return String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved.practiceAns) state.practiceAns = saved.practiceAns;
+    if (saved.tfAns) state.tfAns = saved.tfAns;
+    if (saved.tfSetup) state.tfSetup = saved.tfSetup;
+    if (saved.bookmarks) state.bookmarks = saved.bookmarks;
+    if (saved.theme) state.theme = saved.theme;
+    if (saved.viewMode) state.viewMode = saved.viewMode;
+    if (typeof saved.shuffleOpts === "boolean") state.shuffleOpts = saved.shuffleOpts;
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      practiceAns: state.practiceAns,
+      tfAns: state.tfAns,
+      tfSetup: state.tfSetup,
+      bookmarks: state.bookmarks,
+      theme: state.theme,
+      viewMode: state.viewMode,
+      shuffleOpts: state.shuffleOpts
+    }));
+  } catch (e) {}
+}
+
+function seededShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function makeTfPrompt(q, forceBool = null) {
+  const isTrue = forceBool !== null ? forceBool : (Math.random() < 0.5);
+  let shownIdx = q.correctIndex;
+  if (!isTrue) {
+    const wrongs = q.options.map((_, i) => i).filter(i => i !== q.correctIndex);
+    shownIdx = wrongs[Math.floor(Math.random() * wrongs.length)];
+  }
+  return { isTrue, shownIdx };
+}
+
+function initOptionOrders() {
+  QUESTIONS.forEach(q => {
+    const indices = q.options.map((_, i) => i);
+    state.optOrders[q.id] = state.shuffleOpts ? seededShuffle(indices) : indices;
+  });
+}
+
+function initTfSetup() {
+  let changed = false;
+  QUESTIONS.forEach((q, idx) => {
+    const existing = state.tfSetup[q.id];
+    if (!existing || typeof existing.isTrue !== "boolean" || existing.shownIdx < 0 || existing.shownIdx >= q.options.length) {
+      state.tfSetup[q.id] = makeTfPrompt(q, idx % 2 === 0);
+      changed = true;
+    }
+  });
+  if (changed) saveState();
+}
+
+function reshuffleUnansweredTf() {
+  QUESTIONS.forEach(q => {
+    if (!(q.id in state.tfAns)) {
+      state.tfSetup[q.id] = makeTfPrompt(q);
+    }
+  });
+  saveState();
+}
+
+function populateCategories() {
+  const sel = document.getElementById("categorySelect");
+  const seen = new Map();
+  QUESTIONS.forEach(q => seen.set(q.category, (seen.get(q.category) || 0) + 1));
+  const labelMap = {};
+  QUESTIONS.forEach(q => labelMap[q.category] = q.categoryLabel);
+  seen.forEach((cnt, cat) => {
+    const opt = document.createElement("option");
+    opt.value = cat;
+    opt.textContent = `${labelMap[cat]} (${cnt} câu)`;
+    sel.appendChild(opt);
+  });
+}
+
+function isAnswered(qid) {
+  if (state.mode === "tf") return qid in state.tfAns;
+  if (state.mode === "exam") return qid in state.examAns;
+  return qid in state.practiceAns;
+}
+
+function isCorrect(qid) {
+  const q = qMap[qid];
+  if (state.mode === "tf") {
+    if (!(qid in state.tfAns)) return null;
+    return state.tfAns[qid] === state.tfSetup[qid].isTrue;
+  }
+  if (state.mode === "exam") {
+    if (!(qid in state.examAns)) return null;
+    return state.examAns[qid] === q.correctIndex;
+  }
+  if (!(qid in state.practiceAns)) return null;
+  return state.practiceAns[qid] === q.correctIndex;
+}
+
+// Always computes from the full question bank using current filters (safe for starting new exams!)
+function getFilteredPoolIds(ignoreWrongUnanswered = false) {
+  const kw = state.search.trim().toLowerCase();
+  return state.order.filter(id => {
+    const q = qMap[id];
+    if (state.category !== "all" && q.category !== state.category) return false;
+    if (state.filter === "theory" && q.kind !== "theory") return false;
+    if (state.filter === "calc" && q.kind !== "calc") return false;
+    if (!ignoreWrongUnanswered) {
+      if (state.filter === "wrong" && isCorrect(id) !== false) return false;
+      if (state.filter === "unanswered" && isAnswered(id)) return false;
+    }
+    if (state.filter === "bookmarked" && !state.bookmarks[id]) return false;
+    if (state.filter === "pdfwarn" && !q.pdfWarning) return false;
+    if (kw) {
+      const hay = (q.id + " " + stripHtml(q.questionHtml) + " " + q.options.map(stripHtml).join(" ") + " " + q.categoryLabel + " " + q.source).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function getVisibleIds() {
+  if (state.mode === "exam" && (state.examActive || state.examSubmitted)) {
+    if (state.examSubmitted && state.filter === "wrong") {
+      return state.examIds.filter(id => isCorrect(id) !== true);
+    }
+    return state.examIds.slice();
+  }
+  return getFilteredPoolIds(false);
+}
+
+function updateStats(visibleIds) {
+  let correct = 0, wrong = 0, answered = 0;
+  visibleIds.forEach(id => {
+    if (isAnswered(id)) {
+      answered++;
+      const res = isCorrect(id);
+      if (res === true) correct++;
+      else if (res === false) wrong++;
+    }
+  });
+  const total = visibleIds.length;
+  const prog = total ? Math.round((answered / total) * 100) : 0;
+
+  document.getElementById("statTotal").textContent = `Hiển thị: ${total} câu`;
+  document.getElementById("progressFill").style.width = `${prog}%`;
+  document.getElementById("navCount").textContent = `${total} câu`;
+
+  const elGood = document.getElementById("statCorrect");
+  const elBad = document.getElementById("statWrong");
+  const elAcc = document.getElementById("statAcc");
+
+  // During active exam: NEVER spoil right/wrong counts before submission!
+  if (state.mode === "exam" && state.examActive) {
+    elGood.style.display = "none";
+    elBad.style.display = "none";
+    elAcc.textContent = `Đã chọn: ${answered}/${total} · Chưa chọn: ${total - answered}`;
+    document.getElementById("examAnsweredCount").textContent = answered;
+    document.getElementById("examTotalCount").textContent = total;
+  } else {
+    elGood.style.display = "";
+    elBad.style.display = "";
+    const pct = answered ? Math.round((correct / answered) * 100) : 0;
+    elGood.textContent = `✓ Đúng: ${correct}`;
+    elBad.textContent = `✕ Sai: ${wrong}`;
+    elAcc.textContent = `Độ chính xác: ${pct}% (${answered}/${total})`;
+  }
+
+  // Lock filter & shuffle controls during an active timed exam
+  const locked = state.mode === "exam" && state.examActive;
+  document.getElementById("filterSection").classList.toggle("controls-locked", locked);
+  document.getElementById("btnShuffle").disabled = locked;
+  document.getElementById("btnRetryWrong").disabled = locked || state.mode === "exam";
+  document.getElementById("btnReset").disabled = locked;
+}
+
+function renderQuestionCard(qid, displayIdx, totalVisible) {
+  const q = qMap[qid];
+  const ansState = isCorrect(qid);
+  const showFeedback =
+    (state.mode === "practice" && isAnswered(qid)) ||
+    (state.mode === "tf" && isAnswered(qid)) ||
+    (state.mode === "exam" && state.examSubmitted);
+
+  let cardClass = "card q-card";
+  if (showFeedback) {
+    cardClass += ansState === true ? " answered-correct" : " answered-wrong";
+  }
+
+  const saved = !!state.bookmarks[qid];
+  const letters = ["A", "B", "C", "D"];
+  let bodyHtml = "";
+
+  if (state.mode === "tf") {
+    const setup = state.tfSetup[qid];
+    const proposed = q.options[setup.shownIdx];
+    const userVal = state.tfAns[qid];
+    let trueCls = "tf-btn", falseCls = "tf-btn";
+    if (showFeedback) {
+      if (setup.isTrue) {
+        trueCls += " correct";
+        if (userVal === false) falseCls += " wrong";
+      } else {
+        falseCls += " correct";
+        if (userVal === true) trueCls += " wrong";
+      }
+    }
+    bodyHtml = `
+      <div class="tf-proposal">
+        <div style="font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-bottom:4px;">Đáp án đề xuất — Nhận định này ĐÚNG hay SAI?</div>
+        <div><b>${proposed}</b></div>
+      </div>
+      <div class="tf-actions">
+        <button class="${trueCls}" data-tf="true" data-qid="${qid}" ${showFeedback ? "disabled" : ""}>✓ ĐÚNG</button>
+        <button class="${falseCls}" data-tf="false" data-qid="${qid}" ${showFeedback ? "disabled" : ""}>✕ SAI</button>
+      </div>
+    `;
+  } else {
+    const order = state.optOrders[qid] || q.options.map((_, i) => i);
+    const chosen = state.mode === "exam" ? state.examAns[qid] : state.practiceAns[qid];
+    const optsHtml = order.map((origIdx, visualIdx) => {
+      let cls = "opt-btn";
+      if (showFeedback) {
+        if (origIdx === q.correctIndex) cls += " correct";
+        else if (chosen === origIdx) cls += " wrong";
+      } else if (chosen === origIdx) {
+        cls += " selected";
+      }
+      const disabled = (state.mode === "practice" && isAnswered(qid)) || (state.mode === "exam" && state.examSubmitted);
+      return `
+        <button class="${cls}" data-opt="${origIdx}" data-qid="${qid}" ${disabled ? "disabled" : ""}>
+          <span class="opt-letter">${letters[visualIdx]}</span>
+          <span>${q.options[origIdx]}</span>
+        </button>
+      `;
+    }).join("");
+    bodyHtml = `<div class="options">${optsHtml}</div>`;
+  }
+
+  let expTitleHtml = "";
+  if (showFeedback) {
+    if (ansState === true) {
+      expTitleHtml = `<div class="exp-title ok">✓ Chính xác!</div>`;
+    } else if (state.mode === "exam" && !isAnswered(qid)) {
+      expTitleHtml = `<div class="exp-title err">✕ Chưa trả lời — Đáp án đúng: ${q.options[q.correctIndex]}</div>`;
+    } else {
+      expTitleHtml = `<div class="exp-title err">✕ Chưa chính xác — Đáp án đúng: ${q.options[q.correctIndex]}</div>`;
+    }
+  }
+
+  const warnHtml = q.pdfWarning
+    ? `<div class="warn-note">⚠️ <b>Đính chính file PDF gốc:</b> ${q.pdfWarning}</div>`
+    : "";
+
+  const retryBtn = (showFeedback && state.mode !== "exam")
+    ? `<button class="btn" style="margin-top:9px; font-size:12px; padding:4px 9px;" data-retry="${qid}">↺ Làm lại câu này</button>`
+    : "";
+
+  return `
+    <article class="${cardClass}" id="card-${qid}">
+      <div class="q-header">
+        <div class="q-badges">
+          <span class="badge num">Câu ${displayIdx + 1}/${totalVisible} (${qid})</span>
+          <span class="badge ${q.kind === 'calc' ? 'calc' : ''}">${q.categoryLabel}</span>
+          ${q.pdfWarning ? '<span class="badge warn">⚠️ Đính chính PDF</span>' : ''}
+        </div>
+        <button class="bookmark-btn ${saved ? 'saved' : ''}" data-bm="${qid}">${saved ? '★ Đã lưu' : '☆ Đánh dấu'}</button>
+      </div>
+      <div class="q-text">${q.questionHtml}</div>
+      ${bodyHtml}
+      <div class="exp-box ${showFeedback ? 'show' : ''}">
+        ${expTitleHtml}
+        <div>${q.explanationHtml}</div>
+        ${warnHtml}
+        <div class="exp-source">Nguồn: ${q.source}</div>
+        ${retryBtn}
+      </div>
+    </article>
+  `;
+}
+
+function render() {
+  const visibleIds = getVisibleIds();
+  if (state.focusIdx >= visibleIds.length) state.focusIdx = Math.max(0, visibleIds.length - 1);
+  updateStats(visibleIds);
+
+  const nav = document.getElementById("navGrid");
+  nav.innerHTML = visibleIds.map((id, i) => {
+    let cls = "nav-dot";
+    if (state.viewMode === "focus" && i === state.focusIdx) cls += " current";
+    if (state.bookmarks[id]) cls += " marked";
+    if (state.mode === "exam" && state.examActive) {
+      if (isAnswered(id)) cls += " picked";
+    } else if (state.mode === "exam" && state.examSubmitted) {
+      cls += isCorrect(id) === true ? " good" : " bad";
+    } else {
+      const res = isCorrect(id);
+      if (res === true) cls += " good";
+      else if (res === false) cls += " bad";
+    }
+    return `<button class="${cls}" data-jump="${i}" title="Câu ${i+1} (${id})">${i + 1}</button>`;
+  }).join("");
+
+  const box = document.getElementById("questionsContainer");
+  if (state.mode === "exam" && !state.examActive && !state.examSubmitted) {
+    const poolCount = getFilteredPoolIds(true).length;
+    box.innerHTML = `
+      <div class="card empty-state">
+        <h3 style="margin-top:0; color:var(--text);">Chế độ Thi thử tính giờ</h3>
+        <p>Nguồn đề hiện tại đang có <b>${poolCount} câu hỏi</b> theo bộ lọc của bạn. Chọn số lượng câu ở thanh phía trên rồi nhấn <b>▶ Bắt đầu thi thử</b>.</p>
+        <p style="font-size:13px;">Trong lúc thi, kết quả đúng/sai sẽ được ẩn hoàn toàn cho đến khi bạn bấm <b>Nộp bài</b> để chấm điểm thang 10 và phân tích theo chuyên đề.</p>
+      </div>
+    `;
+    return;
+  }
+
+  if (visibleIds.length === 0) {
+    box.innerHTML = `<div class="card empty-state">Không có câu hỏi nào khớp với bộ lọc hiện tại. Hãy thử chọn <b>Tất cả</b> hoặc xóa từ khóa tìm kiếm.</div>`;
+    return;
+  }
+
+  if (state.viewMode === "focus") {
+    const qid = visibleIds[state.focusIdx];
+    box.innerHTML = renderQuestionCard(qid, state.focusIdx, visibleIds.length) + `
+      <div class="focus-nav">
+        <button class="btn" id="btnPrev" ${state.focusIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+        <span style="font-size:13px; color:var(--muted);">Câu <b>${state.focusIdx + 1}</b> / ${visibleIds.length}</span>
+        <button class="btn btn-primary" id="btnNext" ${state.focusIdx >= visibleIds.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+      </div>
+    `;
+  } else {
+    box.innerHTML = visibleIds.map((id, i) => renderQuestionCard(id, i, visibleIds.length)).join("");
+  }
+}
+
+document.getElementById("questionsContainer").addEventListener("click", (e) => {
+  const optBtn = e.target.closest("[data-opt]");
+  if (optBtn) {
+    const qid = optBtn.dataset.qid;
+    const origIdx = Number(optBtn.dataset.opt);
+    if (state.mode === "exam") {
+      if (state.examActive) {
+        state.examAns[qid] = origIdx;
+        render();
+      }
+    } else if (state.mode === "practice") {
+      if (!(qid in state.practiceAns)) {
+        state.practiceAns[qid] = origIdx;
+        saveState();
+        render();
+      }
+    }
+    return;
+  }
+
+  const tfBtn = e.target.closest("[data-tf]");
+  if (tfBtn) {
+    const qid = tfBtn.dataset.qid;
+    if (!(qid in state.tfAns)) {
+      state.tfAns[qid] = tfBtn.dataset.tf === "true";
+      saveState();
+      render();
+    }
+    return;
+  }
+
+  const bmBtn = e.target.closest("[data-bm]");
+  if (bmBtn) {
+    const qid = bmBtn.dataset.bm;
+    if (state.bookmarks[qid]) delete state.bookmarks[qid];
+    else state.bookmarks[qid] = true;
+    saveState();
+    render();
+    return;
+  }
+
+  const retryBtn = e.target.closest("[data-retry]");
+  if (retryBtn) {
+    const qid = retryBtn.dataset.retry;
+    if (state.mode === "tf") {
+      delete state.tfAns[qid];
+      state.tfSetup[qid] = makeTfPrompt(qMap[qid]);
+    } else {
+      delete state.practiceAns[qid];
+    }
+    saveState();
+    render();
+    return;
+  }
+
+  if (e.target.id === "btnPrev") {
+    if (state.focusIdx > 0) { state.focusIdx--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  } else if (e.target.id === "btnNext") {
+    const visibleIds = getVisibleIds();
+    if (state.focusIdx < visibleIds.length - 1) { state.focusIdx++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  }
+});
+
+document.getElementById("navGrid").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-jump]");
+  if (!btn) return;
+  const idx = Number(btn.dataset.jump);
+  if (state.viewMode === "focus") {
+    state.focusIdx = idx;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    const ids = getVisibleIds();
+    const el = document.getElementById("card-" + ids[idx]);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
+document.querySelectorAll(".mode-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    const newMode = tab.dataset.mode;
+    if (state.examActive && newMode !== "exam") {
+      if (!confirm("Bạn đang trong bài thi thử. Chuyển chế độ sẽ hủy bài thi hiện tại?")) return;
+      stopExam(true);
+    }
+    state.mode = newMode;
+    document.querySelectorAll(".mode-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === newMode));
+    document.getElementById("examBar").classList.toggle("show", newMode === "exam");
+    document.getElementById("examResult").classList.toggle("show", newMode === "exam" && state.examSubmitted);
+    state.focusIdx = 0;
+    render();
+  });
+});
+
+document.getElementById("filterChips").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  state.filter = chip.dataset.filter;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+  state.focusIdx = 0;
+  render();
+});
+
+document.getElementById("categorySelect").addEventListener("change", (e) => {
+  state.category = e.target.value;
+  state.focusIdx = 0;
+  render();
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  state.search = e.target.value;
+  state.focusIdx = 0;
+  render();
+});
+
+document.getElementById("chkShuffleOpts").addEventListener("change", (e) => {
+  state.shuffleOpts = e.target.checked;
+  initOptionOrders();
+  saveState();
+  render();
+});
+
+document.getElementById("btnViewToggle").addEventListener("click", () => {
+  state.viewMode = state.viewMode === "focus" ? "list" : "focus";
+  document.getElementById("btnViewToggle").textContent = state.viewMode === "focus" ? "📃 Xem danh sách" : "📄 Xem từng câu";
+  saveState();
+  render();
+});
+
+document.getElementById("btnShuffle").addEventListener("click", () => {
+  state.order = seededShuffle(state.order);
+  if (state.mode === "tf") reshuffleUnansweredTf();
+  initOptionOrders();
+  state.focusIdx = 0;
+  render();
+});
+
+document.getElementById("btnRetryWrong").addEventListener("click", () => {
+  const visible = getVisibleIds();
+  const wrongIds = visible.filter(id => isCorrect(id) === false);
+  if (wrongIds.length === 0) {
+    alert("Hiện chưa có câu làm sai nào trong bộ lọc này!");
+    return;
+  }
+  wrongIds.forEach(id => {
+    if (state.mode === "tf") {
+      delete state.tfAns[id];
+      state.tfSetup[id] = makeTfPrompt(qMap[id]);
+    } else {
+      delete state.practiceAns[id];
+    }
+  });
+  state.order = [...wrongIds, ...state.order.filter(id => !wrongIds.includes(id))];
+  state.focusIdx = 0;
+  saveState();
+  render();
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (!confirm("Xóa toàn bộ đáp án đã làm trong chế độ hiện tại để làm lại từ đầu?")) return;
+  if (state.mode === "tf") {
+    state.tfAns = {};
+    reshuffleUnansweredTf();
+  } else if (state.mode === "practice") {
+    state.practiceAns = {};
+  } else {
+    stopExam(true);
+  }
+  state.focusIdx = 0;
+  saveState();
+  render();
+});
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startExam() {
+  // Always draw from the full filtered pool (ignoring previous examSubmitted state & wrong/unanswered filters)
+  const pool = getFilteredPoolIds(true);
+  if (pool.length === 0) {
+    alert("Không có câu hỏi nào trong bộ lọc hiện tại để tạo đề thi!");
+    return;
+  }
+  const sizeVal = document.getElementById("examSize").value;
+  const count = sizeVal === "all" ? pool.length : Math.min(Number(sizeVal), pool.length);
+  const minsMap = { "20": 15, "40": 30, "60": 45, "all": 60 };
+  const shuffled = seededShuffle(pool);
+  state.examIds = shuffled.slice(0, count);
+  state.examAns = {};
+  state.examActive = true;
+  state.examSubmitted = false;
+  state.examSecondsLeft = (minsMap[sizeVal] || 30) * 60;
+  state.focusIdx = 0;
+  initOptionOrders();
+
+  document.getElementById("examSetupControls").style.display = "none";
+  document.getElementById("examRunningControls").style.display = "flex";
+  document.getElementById("examResult").classList.remove("show");
+  const timerEl = document.getElementById("examTimer");
+  timerEl.textContent = formatTime(state.examSecondsLeft);
+  timerEl.classList.remove("low");
+
+  clearInterval(state.examTimerHandle);
+  state.examTimerHandle = setInterval(() => {
+    state.examSecondsLeft--;
+    timerEl.textContent = formatTime(Math.max(0, state.examSecondsLeft));
+    if (state.examSecondsLeft <= 120) timerEl.classList.add("low");
+    if (state.examSecondsLeft <= 0) submitExam(true);
+  }, 1000);
+  render();
+}
+
+function submitExam(auto = false) {
+  const answered = Object.keys(state.examAns).length;
+  const total = state.examIds.length;
+  if (!auto && answered < total) {
+    if (!confirm(`Bạn mới làm ${answered}/${total} câu. Chắc chắn nộp bài ngay?`)) return;
+  }
+  clearInterval(state.examTimerHandle);
+  state.examActive = false;
+  state.examSubmitted = true;
+
+  let correct = 0;
+  const byCat = {};
+  state.examIds.forEach(id => {
+    const q = qMap[id];
+    const ok = state.examAns[id] === q.correctIndex;
+    if (ok) correct++;
+    if (!byCat[q.categoryLabel]) byCat[q.categoryLabel] = { ok: 0, total: 0 };
+    byCat[q.categoryLabel].total++;
+    if (ok) byCat[q.categoryLabel].ok++;
+  });
+  const score10 = ((correct / total) * 10).toFixed(2);
+  const pct = Math.round((correct / total) * 100);
+
+  const resEl = document.getElementById("examResult");
+  resEl.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+      <div>
+        <div style="font-size:13px; color:var(--muted); font-weight:600;">KẾT QUẢ BÀI THI THỬ</div>
+        <div class="score-big">${score10} / 10</div>
+        <div style="font-size:14px; margin-top:4px;">Đúng <b>${correct}/${total}</b> câu (${pct}%)</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="btnExamReviewWrong">Xem câu sai / bỏ trống (${total - correct})</button>
+        <button class="btn" id="btnExamReviewAll">Xem tất cả</button>
+        <button class="btn btn-primary" id="btnExamNew">↻ Thi đề mới</button>
+      </div>
+    </div>
+    <div class="cat-breakdown">
+      ${Object.entries(byCat).map(([label, v]) => `
+        <div class="cat-item">
+          <span>${label}</span>
+          <strong style="color:${v.ok === v.total ? 'var(--success)' : v.ok / v.total < 0.5 ? 'var(--danger)' : 'var(--primary)'}">${v.ok}/${v.total}</strong>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  resEl.classList.add("show");
+  document.getElementById("examSetupControls").style.display = "flex";
+  document.getElementById("examRunningControls").style.display = "none";
+
+  document.getElementById("btnExamReviewWrong").onclick = () => {
+    state.filter = "wrong";
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "wrong"));
+    state.focusIdx = 0; render();
+  };
+  document.getElementById("btnExamReviewAll").onclick = () => {
+    state.filter = "all";
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "all"));
+    state.focusIdx = 0; render();
+  };
+  document.getElementById("btnExamNew").onclick = () => {
+    state.filter = "all";
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "all"));
+    startExam();
+  };
+  render();
+}
+
+function stopExam(resetAll = false) {
+  clearInterval(state.examTimerHandle);
+  state.examActive = false;
+  if (resetAll) {
+    state.examSubmitted = false;
+    state.examIds = [];
+    state.examAns = {};
+    document.getElementById("examResult").classList.remove("show");
+  }
+  document.getElementById("examSetupControls").style.display = "flex";
+  document.getElementById("examRunningControls").style.display = "none";
+  render();
+}
+
+document.getElementById("btnStartExam").addEventListener("click", startExam);
+document.getElementById("btnSubmitExam").addEventListener("click", () => submitExam(false));
+document.getElementById("btnCancelExam").addEventListener("click", () => {
+  if (confirm("Thoát bài thi thử hiện tại?")) stopExam(true);
+});
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+}
+document.getElementById("btnTheme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  saveState();
+});
+
+const cheatModal = document.getElementById("cheatModal");
+document.getElementById("btnCheatSheet").addEventListener("click", () => cheatModal.classList.add("show"));
+document.getElementById("btnCloseCheat").addEventListener("click", () => cheatModal.classList.remove("show"));
+cheatModal.addEventListener("click", (e) => { if (e.target === cheatModal) cheatModal.classList.remove("show"); });
+
+function gcdNum(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b !== 0) { [a, b] = [b, a % b]; }
+  return a;
+}
+function modPow(base, exp, mod) {
+  if (mod <= 0) return NaN;
+  let b = ((BigInt(base) % BigInt(mod)) + BigInt(mod)) % BigInt(mod);
+  let e = BigInt(Math.max(0, exp));
+  let m = BigInt(mod);
+  let r = 1n;
+  while (e > 0n) {
+    if (e & 1n) r = (r * b) % m;
+    b = (b * b) % m;
+    e >>= 1n;
+  }
+  return r.toString();
+}
+function modInv(a, m) {
+  let t = 0, newT = 1, r = m, newR = ((a % m) + m) % m;
+  while (newR !== 0) {
+    const q = Math.floor(r / newR);
+    [t, newT] = [newT, t - q * newT];
+    [r, newR] = [newR, r - q * newR];
+  }
+  if (r > 1) return null;
+  if (t < 0) t += m;
+  return t;
+}
+document.getElementById("btnCalcMod").addEventListener("click", () => {
+  const a = parseInt(document.getElementById("modA").value, 10);
+  const b = parseInt(document.getElementById("modB").value, 10);
+  const n = parseInt(document.getElementById("modN").value, 10);
+  if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(n) || n <= 0) {
+    document.getElementById("modResult").textContent = "Vui lòng nhập số nguyên hợp lệ (n > 0).";
+    return;
+  }
+  const p = modPow(a, b, n);
+  const gB = gcdNum(b, n);
+  const invA = modInv(a, n);
+  const invB = modInv(b, n);
+  document.getElementById("modResult").textContent =
+    `${a}^${b} mod ${n} = ${p}  |  gcd(${b}, ${n}) = ${gB}  |  ${a}^(-1) mod ${n} = ${invA ?? "không tồn tại"}  |  ${b}^(-1) mod ${n} = ${invB ?? "không tồn tại"}`;
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || cheatModal.classList.contains("show")) return;
+  if (state.viewMode !== "focus") return;
+  const visible = getVisibleIds();
+  if (visible.length === 0) return;
+  const qid = visible[state.focusIdx];
+
+  if (e.key === "ArrowRight") {
+    if (state.focusIdx < visible.length - 1) { state.focusIdx++; render(); }
+  } else if (e.key === "ArrowLeft") {
+    if (state.focusIdx > 0) { state.focusIdx--; render(); }
+  } else if (e.key.toLowerCase() === "b") {
+    if (state.bookmarks[qid]) delete state.bookmarks[qid]; else state.bookmarks[qid] = true;
+    saveState(); render();
+  } else if (state.mode === "tf") {
+    if (e.key === "1" || e.key.toLowerCase() === "d") {
+      if (!(qid in state.tfAns)) { state.tfAns[qid] = true; saveState(); render(); }
+    } else if (e.key === "2" || e.key.toLowerCase() === "s") {
+      if (!(qid in state.tfAns)) { state.tfAns[qid] = false; saveState(); render(); }
+    }
+  } else {
+    const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3 };
+    const idx = keyMap[e.key];
+    if (idx !== undefined) {
+      const order = state.optOrders[qid] || qMap[qid].options.map((_, i) => i);
+      if (idx < order.length) {
+        const origIdx = order[idx];
+        if (state.mode === "practice" && !(qid in state.practiceAns)) {
+          state.practiceAns[qid] = origIdx; saveState(); render();
+        } else if (state.mode === "exam" && state.examActive) {
+          state.examAns[qid] = origIdx; render();
+        }
+      }
+    }
+  }
+});
+
+// Init
+loadState();
+applyTheme();
+document.getElementById("chkShuffleOpts").checked = state.shuffleOpts;
+document.getElementById("btnViewToggle").textContent = state.viewMode === "focus" ? "📃 Xem danh sách" : "📄 Xem từng câu";
+document.getElementById("subtitleText").textContent =
+  `${QUESTIONS.length} câu hỏi chuẩn hóa (${QUESTIONS.filter(q=>q.kind==='theory').length} lý thuyết + ${QUESTIONS.filter(q=>q.kind==='calc').length} tính toán)`;
+populateCategories();
+initOptionOrders();
+initTfSetup();
+render();
+</script>
+</body>
+</html>
