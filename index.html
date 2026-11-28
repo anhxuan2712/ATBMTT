@@ -124,10 +124,6 @@
     max-width: 1320px; margin: 0 auto; padding: 18px 20px 60px;
     display: grid; grid-template-columns: 1fr 290px; gap: 20px; align-items: start;
   }
-  @media (max-width: 980px) {
-    .container { grid-template-columns: 1fr; }
-    .sidebar { order: -1; }
-  }
 
   .card {
     background: var(--surface); border: 1px solid var(--border);
@@ -272,7 +268,10 @@
   .focus-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
 
   .sidebar { position: sticky; top: 84px; padding: 14px; }
-  .sidebar h3 { margin: 0 0 8px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .sidebar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sidebar-head h3 { margin: 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; width: 100%; }
+  .sidebar-toggle-badge { display: none; }
+  .sidebar-content { display: block; }
   .nav-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; max-height: 430px; overflow-y: auto; padding-right: 3px; }
   .nav-dot {
     aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border);
@@ -290,6 +289,8 @@
   .legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: var(--muted); }
   .legend span { display: inline-flex; align-items: center; gap: 4px; }
   .lg-box { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 12px; }
 
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
@@ -313,6 +314,353 @@
 
   .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  /* ========================================================
+     CHUYÊN BIỆT CHO BỐ CỤC ĐIỆN THOẠI & TABLET (RESPONSIVE)
+     ======================================================== */
+  @media (max-width: 980px) {
+    .container {
+      grid-template-columns: 1fr;
+      padding: 12px 12px 50px;
+      gap: 14px;
+    }
+    .sidebar {
+      order: 2; /* Đưa bảng câu hỏi xuống phía dưới, không chắn màn hình câu hỏi */
+      position: static;
+      margin-top: 8px;
+    }
+    .sidebar-head {
+      cursor: pointer;
+      margin-bottom: 0;
+      user-select: none;
+    }
+    .sidebar-head h3 {
+      font-size: 14px;
+    }
+    .sidebar-toggle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+    .sidebar-toggle-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 11px;
+    }
+    .sidebar.open .sidebar-toggle-arrow {
+      transform: rotate(180deg);
+    }
+    .sidebar-content {
+      display: none; /* Thu gọn mặc định trên mobile để tránh cuộn dài */
+      margin-top: 12px;
+    }
+    .sidebar.open .sidebar-content {
+      display: block;
+    }
+    .nav-grid {
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      max-height: 280px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .brand {
+      gap: 8px;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+    .brand h1 {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    .brand p {
+      display: none; /* Ẩn subtitle trên mobile để tiết kiệm diện tích */
+    }
+    .mode-tabs {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .mode-tab {
+      flex: 1 0 auto;
+      padding: 6px 10px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .header-actions {
+      width: 100%;
+      gap: 6px;
+    }
+    .header-actions .btn {
+      flex: 1;
+      justify-content: center;
+      font-size: 12px;
+      padding: 6px 8px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding: 10px 8px 40px;
+      gap: 10px;
+    }
+    .controls-bar {
+      padding: 10px 10px;
+      gap: 10px;
+      border-radius: 12px;
+    }
+    .stats-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .stat-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      width: 100%;
+    }
+    .stat-pills .pill {
+      text-align: center;
+      font-size: 11.5px;
+      padding: 4px 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .action-btn-group {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 6px !important;
+      width: 100%;
+    }
+    .action-btn-group .btn {
+      width: 100%;
+      justify-content: center;
+      font-size: 12px;
+      padding: 6px 4px;
+      white-space: nowrap;
+    }
+    .filter-chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-chips .chip {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      padding: 4px 10px;
+    }
+    .tools-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .search-input, .select-input {
+      width: 100%;
+      min-width: 0;
+      font-size: 14px;
+      padding: 8px 10px;
+    }
+    .q-card {
+      padding: 12px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .q-header {
+      gap: 6px;
+    }
+    .q-badges {
+      gap: 4px;
+    }
+    .badge {
+      font-size: 10.5px;
+      padding: 2px 6px;
+    }
+    .bookmark-btn {
+      font-size: 11px;
+      padding: 3px 7px;
+    }
+    .q-text {
+      font-size: 14.5px;
+      line-height: 1.45;
+      margin-bottom: 11px;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    .options {
+      gap: 7px;
+    }
+    .opt-btn {
+      padding: 9px 10px;
+      font-size: 13.5px;
+      gap: 8px;
+      border-radius: 8px;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    .opt-letter {
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+    .mat {
+      font-size: 11.5px;
+      gap: 1px 4px;
+      padding: 1px 4px;
+      margin: 1px 2px;
+      max-width: 100%;
+    }
+    .tf-proposal {
+      padding: 10px 10px;
+      font-size: 13px;
+    }
+    .tf-actions {
+      gap: 8px;
+    }
+    .tf-btn {
+      padding: 10px 8px;
+      font-size: 13.5px;
+    }
+    .focus-nav {
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .focus-nav .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 8px 6px;
+      font-size: 12.5px;
+    }
+    .focus-nav span {
+      white-space: nowrap;
+      font-size: 12px !important;
+    }
+    .exp-box {
+      padding: 10px 10px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .warn-note {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .pf-mini {
+      font-size: 11px;
+    }
+    .pf-mini td {
+      padding: 2px 4px;
+    }
+    .exam-bar {
+      padding: 10px 10px;
+      gap: 8px;
+    }
+    #examSetupControls {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      gap: 8px;
+    }
+    #examSetupControls strong {
+      font-size: 13px;
+    }
+    #examSetupControls .select-input, #examSetupControls .btn {
+      width: 100%;
+    }
+    #examRunningControls {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    #examRunningControls > div:last-child {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #examRunningControls .timer {
+      font-size: 16px;
+      padding: 4px 8px;
+    }
+    #examRunningControls .btn {
+      flex: 1;
+      font-size: 12px;
+      padding: 6px 6px;
+      justify-content: center;
+    }
+    .score-big {
+      font-size: 26px;
+    }
+    .cat-breakdown {
+      grid-template-columns: 1fr;
+    }
+    .modal-backdrop {
+      padding: 8px;
+    }
+    .modal {
+      padding: 12px 12px;
+      max-height: 92vh;
+      border-radius: 12px;
+    }
+    .modal-head {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+    }
+    .modal h2 {
+      font-size: 14.5px;
+    }
+    .ref-table {
+      font-size: 10.5px;
+    }
+    .ref-table th, .ref-table td {
+      padding: 2px 2px;
+    }
+    .calc-helper {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .calc-helper div:last-child {
+      grid-column: span 2;
+    }
+    .calc-out {
+      font-size: 11.5px;
+      padding: 6px 8px;
+      word-break: break-all;
+    }
+    .nav-grid {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      max-height: 240px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -351,7 +699,7 @@
           <span class="pill bad" id="statWrong">✕ Sai: 0</span>
           <span class="pill" id="statAcc">Độ chính xác: 0%</span>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div class="action-btn-group">
           <button class="btn" id="btnViewToggle" title="Chuyển giữa xem từng câu và xem toàn bộ danh sách">📃 Xem danh sách</button>
           <button class="btn" id="btnShuffle">🔀 Trộn câu</button>
           <button class="btn" id="btnRetryWrong">↺ Làm lại câu sai</button>
@@ -409,21 +757,29 @@
     <div id="questionsContainer"></div>
   </main>
 
-  <aside class="card sidebar">
-    <h3>
-      <span>Bảng câu hỏi</span>
-      <span style="font-size:12px; color:var(--muted);" id="navCount">0 câu</span>
-    </h3>
-    <div class="nav-grid" id="navGrid"></div>
-    <div class="legend">
-      <span><i class="lg-box" style="background:var(--success)"></i>Đúng</span>
-      <span><i class="lg-box" style="background:var(--danger)"></i>Sai</span>
-      <span><i class="lg-box" style="background:var(--primary)"></i>Đã chọn (thi)</span>
-      <span><i class="lg-box" style="background:#f59e0b; border-radius:50%"></i>Đánh dấu</span>
+  <aside class="card sidebar" id="sidebarNav">
+    <div class="sidebar-head" id="sidebarToggleBtn" role="button" tabindex="0" title="Bấm để mở/thu gọn bảng câu hỏi">
+      <h3>
+        <span>📋 Bảng câu hỏi</span>
+        <span style="font-size:12px; color:var(--muted);" id="navCount">0 câu</span>
+      </h3>
+      <div class="sidebar-toggle-badge">
+        <span id="sidebarToggleText">Mở bảng câu</span>
+        <span class="sidebar-toggle-arrow">▼</span>
+      </div>
     </div>
-    <p style="font-size:11.5px; color:var(--muted); margin:10px 0 0;">
-      Mẹo phím tắt (chế độ từng câu): <code>1–4</code> chọn đáp án (hoặc <code>D/S</code> ở chế độ Đúng/Sai) · <code>← / →</code> chuyển câu · <code>B</code> đánh dấu.
-    </p>
+    <div class="sidebar-content" id="sidebarContent">
+      <div class="nav-grid" id="navGrid"></div>
+      <div class="legend">
+        <span><i class="lg-box" style="background:var(--success)"></i>Đúng</span>
+        <span><i class="lg-box" style="background:var(--danger)"></i>Sai</span>
+        <span><i class="lg-box" style="background:var(--primary)"></i>Đã chọn (thi)</span>
+        <span><i class="lg-box" style="background:#f59e0b; border-radius:50%"></i>Đánh dấu</span>
+      </div>
+      <p style="font-size:11.5px; color:var(--muted); margin:10px 0 0;">
+        Mẹo phím tắt: <code>1–4</code> chọn đáp án (hoặc <code>D/S</code> ở Đúng/Sai) · <code>← / →</code> chuyển câu · <code>B</code> đánh dấu.
+      </p>
+    </div>
   </aside>
 </div>
 
@@ -435,18 +791,22 @@
     </div>
 
     <strong>1. Bảng quy đổi chữ cái tiếng Anh (A = 0 … Z = 25)</strong>
-    <table class="ref-table">
-      <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th></tr>
-      <tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
-      <tr><th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th></tr>
-      <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
-    </table>
+    <div class="table-scroll">
+      <table class="ref-table">
+        <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th></tr>
+        <tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+        <tr><th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th></tr>
+        <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+      </table>
+    </div>
 
     <strong>2. Bảng nghịch đảo nhân modulo 26 (a<sup>−1</sup> mod 26)</strong>
-    <table class="ref-table">
-      <tr><th>a</th><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td><td>15</td><td>17</td><td>19</td><td>21</td><td>23</td><td>25</td></tr>
-      <tr><th>a<sup>−1</sup></th><td><b>1</b></td><td><b>9</b></td><td><b>21</b></td><td><b>15</b></td><td><b>3</b></td><td><b>19</b></td><td><b>7</b></td><td><b>23</b></td><td><b>11</b></td><td><b>5</b></td><td><b>17</b></td><td><b>25</b></td></tr>
-    </table>
+    <div class="table-scroll">
+      <table class="ref-table">
+        <tr><th>a</th><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td><td>15</td><td>17</td><td>19</td><td>21</td><td>23</td><td>25</td></tr>
+        <tr><th>a<sup>−1</sup></th><td><b>1</b></td><td><b>9</b></td><td><b>21</b></td><td><b>15</b></td><td><b>3</b></td><td><b>19</b></td><td><b>7</b></td><td><b>23</b></td><td><b>11</b></td><td><b>5</b></td><td><b>17</b></td><td><b>25</b></td></tr>
+      </table>
+    </div>
 
     <strong>3. Tóm tắt công thức nhanh</strong>
     <ul style="font-size:13px; margin:6px 0 14px; padding-left:20px;">
@@ -1248,6 +1608,24 @@ document.addEventListener("keydown", (e) => {
     }
   }
 });
+
+// Sidebar toggle on mobile
+const sidebarNav = document.getElementById("sidebarNav");
+const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+const sidebarToggleText = document.getElementById("sidebarToggleText");
+if (sidebarToggleBtn && sidebarNav) {
+  const toggleSidebar = () => {
+    const isOpen = sidebarNav.classList.toggle("open");
+    if (sidebarToggleText) sidebarToggleText.textContent = isOpen ? "Thu gọn" : "Mở bảng câu";
+  };
+  sidebarToggleBtn.addEventListener("click", toggleSidebar);
+  sidebarToggleBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleSidebar();
+    }
+  });
+}
 
 // Init
 loadState();
